@@ -1,0 +1,113 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0xDF6C carga_los_siete_bloques La presentacion, la pantalla, el menu y el partido en cuatro trozos
+L 0xDFE5 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX; si falla, se para para siempre
+L 0xE0AE ram_en_la_pagina_0 La que encontro ranuras.asm
+L 0xE0B3 ram_en_la_pagina_1 La que encontro ranuras.asm
+L 0xE0B8 ram_en_la_pagina_2 La que encontro ranuras.asm
+L 0xE0CD cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+D 0xE09F 0xE0AE suelto_E09F Las otras tres entradas de lo que sigue, para las ranuras de antes
+D 0xE0E5 0xE0E7 suelto_E0E5 Dos bytes que nadie usa
+C 0xdf6f la que encontro ranuras
+C 0xdf7b la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdf7e vuelven las interrupciones, y con ellas la musica
+C 0xdf82 la que encontro ranuras
+C 0xdf85 la que encontro ranuras
+C 0xdf99 acarreo: carga_los_siete_bloques dice que no
+C 0xdf9a la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdfa9 acarreo: carga_los_siete_bloques dice que no
+C 0xdfaa la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdfb6 acarreo: carga_los_siete_bloques dice que no
+C 0xdfb7 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdfc3 acarreo: carga_los_siete_bloques dice que no
+C 0xdfc4 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdfd0 acarreo: carga_los_siete_bloques dice que no
+C 0xdfd1 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdfdd acarreo: carga_los_siete_bloques dice que no
+C 0xdfde la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xdfe5 la rutina: sigue en lee_un_bloque
+C 0xdfe8 guarda HL: se saca mas adelante, en otra parte
+C 0xdfe9 guarda A y banderas: hace falta para otra cosa (el motor del casete)
+C 0xdfec el motor del casete
+C 0xdff0 elige el registro del PSG
+C 0xdff2 A y banderas otra vez, como en 0xDFE9
+C 0xdff4 guarda A en el otro juego
+C 0xdff6 sin interrupciones: va a usar la pila o el VDP
+C 0xdffb adelante, a 0xE06D
+C 0xdffe no: atras, a 0xDFFB
+C 0xe003 repite desde 0xE003, B vueltas
+C 0xe006 queda algo en HL?
+C 0xe007 cero si los dos bytes de HL lo son
+C 0xe008 no: atras, a 0xE003
+C 0xe00a adelante, a 0xE069
+C 0xe00d no: atras, a 0xDFFB
+C 0xe011 adelante, a 0xE069
+C 0xe014 no: atras, a 0xDFFB
+C 0xe019 no: atras, a 0xDFFB
+C 0xe01c no: atras, a 0xE00F
+C 0xe020 adelante, a 0xE06D
+C 0xe023 no: atras, a 0xDFFB
+C 0xe028 no: atras, a 0xE01E
+C 0xe02a adelante, a 0xE06D
+C 0xe02d sale de lee_un_bloque si la llamada vuelve con NC
+C 0xe032 adelante, a 0xE04C
+C 0xe034 recupera el A guardado
+C 0xe035 no: adelante, a 0xE03C
+C 0xe03a adelante, a 0xE046
+C 0xe03f sale de lee_un_bloque si no es cero
+C 0xe043 DE al byte siguiente, para la proxima
+C 0xe044 adelante, a 0xE048
+C 0xe046 IX al byte siguiente
+C 0xe049 guarda A en el otro juego
+C 0xe04e adelante, a 0xE069
+C 0xe051 sale de lee_un_bloque si la llamada vuelve con NC
+C 0xe059 no: atras, a 0xE04E
+C 0xe05f DE es cero?
+C 0xe060 cero si los dos bytes de DE lo son
+C 0xe061 no: atras, a 0xE034
+C 0xe066 sale de lee_un_bloque si es menor
+C 0xe067 adelante, a 0xE067
+C 0xe069 adelante, a 0xE06D
+C 0xe06c sale de lee_un_bloque si la llamada vuelve con NC
+C 0xe070 no: atras, a 0xE06F
+C 0xe072 mira si A es cero
+C 0xe075 sale de lee_un_bloque si es cero
+C 0xe078 lee del PSG
+C 0xe07e si: atras, a 0xE073
+C 0xe088 al VDP
+C 0xe08c al VDP
+C 0xe08e acarreo: lee_un_bloque dice que no
+C 0xe08f sale con acarreo de lee_un_bloque
+C 0xe094 el motor del casete
+C 0xe098 al VDP
+C 0xe09c al VDP
+C 0xe09e fin de lee_un_bloque
+C 0xe0b1 adelante, a 0xE0BD
+C 0xe0b6 adelante, a 0xE0C3
+C 0xe0bb adelante, a 0xE0C9
+C 0xe0c1 la secundaria y la primaria, solo los bits de esa pagina
+C 0xe0c7 la secundaria y la primaria, solo los bits de esa pagina
+C 0xe0cd sin interrupciones: va a usar la pila o el VDP
+C 0xe0ce lee el byte que toca
+C 0xe0db lee el byte que toca
+C 0xe0de las ranuras de las cuatro paginas
+C 0xe0e2 las ranuras de las cuatro paginas
+C 0xe0e4 fin de cambia_de_ranura
+L 0xdffb lee_un_bloque_1
+L 0xe003 lee_un_bloque_2
+L 0xe00f lee_un_bloque_3
+L 0xe01e lee_un_bloque_4
+L 0xe034 lee_un_bloque_5
+L 0xe03c lee_un_bloque_6
+L 0xe046 lee_un_bloque_7
+L 0xe048 lee_un_bloque_8
+L 0xe04c lee_un_bloque_9
+L 0xe04e lee_un_bloque_10
+L 0xe067 lee_un_bloque_11
+L 0xe069 lee_un_bloque_12
+L 0xe06d lee_un_bloque_13
+L 0xe06f lee_un_bloque_14
+L 0xe073 lee_un_bloque_15
+L 0xe090 lee_un_bloque_16
+L 0xe0bd ram_en_la_pagina_2_1
+L 0xe0c3 ram_en_la_pagina_2_2
+L 0xe0c9 ram_en_la_pagina_2_3

@@ -1,0 +1,42 @@
+1ad4 el color del texto
+1add si juegan dos
+1ade que tecla se redefine
+1adf las teclas nuevas
+1ae9 el mando del primero
+1aeb el mando del segundo
+1aed que tipo de mando
+1aee se borra y no se usa
+1aef se borra y no se usa
+1af0 los recuadros que hay en pantalla
+1af2 de donde se lee el puntero
+1af4 el mando leido
+1af5 que recuadro se mira
+1af6 en que recuadro esta
+1af7 el recuadro elegido
+1afb el puntero
+1afc la columna del puntero
+1b31 el punto del letrero
+1b32 por que letra va el letrero
+19a7 el color, dentro de la instruccion
+2eb6 que voz es
+2eb7 el tempo
+2eb8 la copia de los registros del PSG
+2ebe el periodo del ruido
+2ebf la mezcla de los canales
+2ec0 la copia de los volumenes
+2ec3 las fichas de las voces
+2f4d las cuentas del ruido
+2f57 que envolventes se repiten
+2f58 el ruido de base
+2f59 lo que suma su envolvente
+2f5a que voz lleva el ruido
+2f5b por donde seguir en cada voz
+2f61 el transporte de cada voz
+35ed por que letra va el nombre
+35f5 cuantas letras lleva
+4180 por donde se entra al partido
+41a3 si juegan dos
+41a4 el mando del equipo 2
+41a5 el mando del equipo 1
+41a6 las teclas del equipo 1
+41b0 las teclas del equipo 2

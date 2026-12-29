@@ -1,0 +1,7 @@
+C 0x1823 no era la del chip de video
+C 0x2098 la columna, por dos
+C 0x2099 por cuatro
+C 0x209a ocho puntos por columna
+C 0x2acf el tono sube
+C 0x2d31 ya esta en la voz que toca
+C 0x2db7 dos bytes por palabra

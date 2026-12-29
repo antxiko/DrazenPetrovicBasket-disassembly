@@ -1,0 +1,1600 @@
+# Generado por tools/anota.py a partir de src/base.mano. No se edita.
+L 0x1778 salta_a_hl -
+L 0x1779 pantalla_de_un_color Borra los puntos y pone el color A, los tres tercios
+L 0x17A5 dos_tercios_de_un_color Lo mismo sin tocar el tercio de abajo
+L 0x17CF engancha_la_interrupcion HL, la rutina que ira en 0x38
+L 0x17DA lee_la_palabra HL = lo que hay en HL
+L 0x17DF lee_cinco_teclas Las de la tabla IY, a los bits de A
+L 0x180F dibujo_de_la_letra HL, sus ocho bytes
+L 0x181E interrupcion_del_menu Puntero, recuadros, letrero y musica
+L 0x18CA linea_y_columna_a_vram De B y C a HL
+L 0x18E5 mira_los_recuadros En cual esta el puntero, y lo resalta
+L 0x18F8 mira_un_recuadro -
+L 0x1929 mismo_renglon Sin acarreo si el puntero esta a esa altura
+L 0x193F mira_la_columna Y si esta dentro, lo apunta
+L 0x197A da_la_vuelta_a_los_colores Los de un recuadro
+L 0x19BC mueve_el_puntero Segun el mando, y sube sus cuatro bytes de sprite
+L 0x19F4 puntero_a_la_derecha Dos puntos
+L 0x1A00 puntero_a_la_izquierda Dos puntos
+L 0x1A0B puntero_abajo Dos puntos
+L 0x1A17 puntero_arriba Dos puntos
+L 0x1A23 palanca_kempston Un puerto del Spectrum: en el MSX no hay nada ahi
+L 0x1A26 palanca_sinclair_1 Teclas del Spectrum
+L 0x1A37 palanca_sinclair_2 Teclas del Spectrum
+L 0x1A48 escribe_topo_en_grande Las cuatro letras, con una bola en cada punto
+L 0x1A61 una_letra_en_grande Ocho por ocho bolas
+L 0x1ACB empieza Pila y al menu
+L 0x1EBD arranca_la_musica Las tres voces
+L 0x1ED2 calla_la_musica Las tres, a una partitura vacia
+L 0x1EE3 pone_a_cero_el_menu Variables, letrero y mandos
+L 0x1F06 menu_principal Lo pinta y arranca la musica
+L 0x1F1E vuelta_del_menu Hasta que se pulse encima de una opcion
+L 0x1F59 dos_jugadores Opcion 2
+L 0x1F65 cambia_nombres Opcion 3
+L 0x1F71 a_jugar Opcion 4: salta a lo que diga 0x4180
+L 0x1F83 pasa_los_mandos Al otro programa: teclas, tipos y cuantos juegan
+L 0x1FCA un_jugador Joystick 2 o redefinir
+L 0x200E redefine_las_teclas Del primero: se eligen con el puntero sobre un teclado
+L 0x205B redefine_una_tecla Fuego, abajo, arriba, izquierda y derecha
+L 0x2126 redefine_las_del_segundo Del segundo
+L 0x2142 primero_con_joystick -
+L 0x214E segundo_con_joystick -
+L 0x2172 suelta_el_boton -
+L 0x21A4 elige_mandos_de_los_dos Primero uno y luego el otro
+L 0x2267 ensenia_el_puntero Sprites de 16 por 16
+L 0x22AC escribe_los_recuadros Las opciones de la tabla IY
+L 0x22D9 escribe_los_creditos Cinco lineas
+L 0x2303 escribe_un_texto Color, letras y cero; en DE de la VRAM
+L 0x2316 escribe_una_letra Puntos y color
+L 0x2432 mueve_el_letrero Un punto a la izquierda, linea a linea
+L 0x29C6 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x29E5 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x29F3 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x2A12 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x2A21 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x2A34 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x2A4C deja_la_partitura Guarda por donde va y pone la duracion
+L 0x2A5E sigue_la_nota Un cuadro menos de esta nota
+L 0x2A73 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x2AB4 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x2B17 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x2B49 envolvente_del_ruido Mueve el periodo del ruido
+L 0x2B93 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x2BAB arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x2BC3 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x2BDF orden_volumen El byte que sigue es el volumen
+L 0x2BE8 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x2BFD orden_mezcla Tono, ruido o los dos
+L 0x2C08 orden_fin Calla la voz
+L 0x2C2D orden_tempo Saca el tempo de una division
+L 0x2C47 orden_ruido Fija el periodo del ruido
+L 0x2C5B orden_silencio Espera sin tocar
+L 0x2C5F orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x2C6E orden_ligadura Suma varias duraciones
+L 0x2C91 orden_dan_vueltas Marca que envolventes se repiten
+L 0x2CA5 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x2CEE orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x2D28 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x2D45 orden_frase Salta a una frase y guarda por donde iba
+L 0x2D61 orden_fin_de_frase Vuelve a donde estaba
+L 0x2D72 orden_transporte Sube o baja las notas de esta voz
+L 0x2D7C transporte_de_la_voz HL, donde se guarda
+L 0x2D87 multiplica HL = A por DE
+L 0x2D9C divide BC entre DE
+L 0x2DB6 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x2DC3 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x3547 calla_las_voces_sin_uso Las tres, a una partitura vacia; nadie la llama
+L 0x3560 elige_un_nombre Dieciseis equipos y la salida
+L 0x3597 escribe_el_nombre_nuevo Trece letras, encima del viejo
+L 0x37F8 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x3809 manda_los_registros Ocho; le falta el ret y sigue por la tabla
+L 0x3824 borra_los_puntos Los 16 KB
+L 0x3841 llena_los_nombres Del 0 al 255, tres veces
+L 0x385A enciende_la_pantalla El registro 1
+L 0x3865 apunta_para_escribir HL, la direccion de la VRAM
+L 0x3872 apunta_para_escribir_de DE, la direccion de la VRAM
+L 0x387F espera_una_tecla -
+L 0x3885 espera_que_suelten -
+L 0x388B hay_alguna_tecla Mira las nueve primeras filas
+D 0x1000 0x1100 bytes_del_reves El mismo byte leido de derecha a izquierda
+D 0x1100 0x1180 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x1180 0x1300 letrero_en_la_memoria Las ocho lineas que se mueven
+D 0x1300 0x1302 por_donde_se_entra 0x1ACB: aqui salta el cargador, y aqui vuelve el partido
+D 0x1302 0x14DA letras Del espacio a la Z, ocho bytes cada una
+D 0x14DA 0x1732 resto_14DA Restos de otro programa: aqui nadie los lee
+D 0x1732 0x1752 puntero 16 por 16 puntos
+D 0x1752 0x1772 resto_1752 Restos de otro programa: aqui nadie los lee
+D 0x1772 0x1778 bola_del_titulo Seis lineas
+D 0x17FB 0x1805 teclas_del_primero Fila y bit: fuego, abajo, arriba, izquierda y derecha
+D 0x1805 0x180F teclas_del_segundo Fila y bit de las cinco
+D 0x186F 0x18CA resto_186F Un trozo de programa que nadie ejecuta
+D 0x1A2D 0x1A37 teclas_sinclair_1 Las del Spectrum
+D 0x1A3E 0x1A48 teclas_sinclair_2 Las del Spectrum
+D 0x1AB2 0x1AB6 letras_topo T, O, P, O
+D 0x1AB6 0x1ABC colores_de_la_bola Seis lineas
+D 0x1ABC 0x1ACB resto_1ABC Un trozo de programa que nadie ejecuta
+D 0x1AD2 0x1B34 variables_del_menu -
+D 0x1B34 0x1B36 suelto_1B34 Sin uso
+D 0x1B36 0x1B40 textos_de_las_cinco Donde esta cada uno
+D 0x1B40 0x1B77 nombres_de_las_cinco FUEGO, ABAJO, ARRIBA, IZQUIERDA y DERECHA
+D 0x1B77 0x1BAD titulos_de_redefinir De cada jugador
+D 0x1BAD 0x1BFD tecla_de_cada_recuadro Bit y fila de las cuarenta
+D 0x1BFD 0x1CEF recuadros_del_teclado Linea, columna, ancho, estado y su letra, cuarenta veces
+D 0x1CEF 0x1D69 letras_del_teclado Cuarenta, con su color
+D 0x1D69 0x1DE4 creditos Cinco lineas
+D 0x1DE4 0x1DFE recuadros_del_menu Cuatro: linea, columna, ancho, estado y texto
+D 0x1DFE 0x1E36 opciones_del_menu -
+D 0x1E36 0x1EBD recuadros_de_los_mandos Tres menus de dos opciones, con sus textos
+D 0x2008 0x200E resto_2008 Un trozo de programa que nadie ejecuta
+D 0x215A 0x2172 resto_215A Un trozo de programa que nadie ejecuta
+D 0x2178 0x21A4 titulos_de_elegir De cada jugador
+D 0x22A8 0x22AC ficha_del_puntero Los cuatro bytes de su sprite
+D 0x2341 0x2432 relleno_2341 Todo a 8
+D 0x252D 0x2563 variables_del_letrero -
+D 0x2563 0x2909 letrero Lo que pasa por abajo del menu; acaba en 0xFF
+D 0x2909 0x2925 resto_2909 Sin uso
+D 0x2925 0x298E instrumentos Siete, de quince bytes
+D 0x298E 0x29A6 ruidos Cuatro, de seis bytes
+D 0x29A6 0x29C6 suelto_29A6 Sin uso
+D 0x2DD8 0x2E98 periodos El periodo del PSG para cada nota, 96
+D 0x2E98 0x2EB6 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x2EB6 0x2F5B estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x2F5B 0x2F64 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x2F64 0x2F8E frases_de_la_musica Donde empieza cada una de las once; las otras diez no se usan
+D 0x2F8E 0x3320 notas_de_las_frases Las frases
+D 0x3320 0x3379 musica_voz_1 La partitura, primera voz
+D 0x3379 0x33FC musica_voz_2 La partitura, segunda voz
+D 0x33FC 0x3416 musica_voz_3 La partitura, tercera voz
+D 0x3416 0x3547 sonidos_que_no_se_piden Quince efectos: aqui nadie los toca
+D 0x360A 0x362C nombres_de_equipo Donde esta cada uno de los dieciseis, y la salida
+D 0x362C 0x3637 nombre_en_curso El que se esta escribiendo
+D 0x3637 0x36A6 teclas_para_escribir Fila, bit y letra, treinta y siete
+D 0x36A6 0x370E recuadros_de_los_equipos Dieciseis y la salida: linea, columna, ancho, estado y texto
+D 0x370E 0x37F8 textos_de_los_equipos Dieciseis, y la salida
+D 0x381C 0x3824 valores_del_vdp Del 7 al 0
+D 0x389C 0x3974 resto_389C Un trozo de programa del Spectrum que nadie ejecuta
+C 0x1778 salta a donde diga HL
+C 0x1779 guarda A y banderas mientras llama a apunta_para_escribir
+C 0x177d HL, la direccion de la VRAM
+C 0x1788 DE, una vuelta menos
+C 0x1789 queda algo en DE?
+C 0x178a cero si los dos bytes de DE lo son
+C 0x178b no: atras, a 0x1786
+C 0x1790 HL, la direccion de la VRAM
+C 0x1793 A y banderas otra vez, como en 0x1779
+C 0x179f DE, una vuelta menos
+C 0x17a0 queda algo en DE?
+C 0x17a1 cero si los dos bytes de DE lo son
+C 0x17a2 no: atras, a 0x179D
+C 0x17a4 fin de pantalla_de_un_color
+C 0x17a5 guarda A y banderas mientras llama a apunta_para_escribir
+C 0x17a9 HL, la direccion de la VRAM
+C 0x17af el mismo byte leido de derecha a izquierda
+C 0x17b4 DE, una vuelta menos
+C 0x17b5 queda algo en DE?
+C 0x17b6 cero si los dos bytes de DE lo son
+C 0x17b7 no: atras, a 0x17B2
+C 0x17bc HL, la direccion de la VRAM
+C 0x17bf A y banderas otra vez: el mismo byte leido de derecha a izquierda
+C 0x17c4 el mismo byte leido de derecha a izquierda
+C 0x17c9 DE, una vuelta menos
+C 0x17ca queda algo en DE?
+C 0x17cb cero si los dos bytes de DE lo son
+C 0x17cc no: atras, a 0x17C7
+C 0x17ce fin de dos_tercios_de_un_color
+C 0x17cf sin interrupciones: va a usar la pila o el VDP
+C 0x17d8 vuelven las interrupciones, y con ellas la musica
+C 0x17d9 fin de engancha_la_interrupcion
+C 0x17da lee el byte que toca
+C 0x17db HL al byte siguiente, que es el que toca
+C 0x17de fin de lee_la_palabra
+C 0x17e4 5 vueltas
+C 0x17e6 la fila de la tecla
+C 0x17e9 que fila del teclado
+C 0x17eb la fila del teclado
+C 0x17ed el bit de la tecla
+C 0x17f0 no: adelante, a 0x17F3
+C 0x17f2 acarreo: lee_cinco_teclas dice que no
+C 0x17f3 L: a la izquierda, con el acarreo
+C 0x17f5 IY + DE
+C 0x17f7 repite desde 0x17E6, 5 vueltas: la fila de la tecla
+C 0x17fa fin de lee_cinco_teclas
+C 0x180f guarda DE: hace falta para otra cosa
+C 0x1810 A - 0x20
+C 0x1813 H a cero, para multiplicar solo L
+C 0x1815 HL x 2, y quedan 2
+C 0x1816 HL x 2, y quedan 1
+C 0x1817 HL x 2, y ya esta
+C 0x1818 del espacio a la Z, ocho bytes cada una
+C 0x181b HL + del espacio a la Z, ocho bytes cada una
+C 0x181c DE otra vez, como en 0x180F
+C 0x181d fin de dibujo_de_la_letra
+C 0x181e sin interrupciones mientras: al VDP
+C 0x181f guarda A y banderas mientras llama a salta_a_hl y mueve_el_puntero
+C 0x1820 al VDP
+C 0x1822 es cero? (al VDP)
+C 0x1823 no era la del chip de video
+C 0x1826 guarda BC mientras llama a salta_a_hl y mueve_el_puntero
+C 0x1827 guarda DE mientras llama a salta_a_hl y mueve_el_puntero
+C 0x1828 guarda HL mientras llama a salta_a_hl y mueve_el_puntero
+C 0x1829 cambia al otro juego de registros
+C 0x182a guarda A en el otro juego
+C 0x182b guarda A y banderas mientras llama a salta_a_hl y mueve_el_puntero
+C 0x182c guarda BC mientras llama a salta_a_hl y mueve_el_puntero
+C 0x182d guarda DE mientras llama a salta_a_hl y mueve_el_puntero
+C 0x182e guarda HL mientras llama a salta_a_hl y mueve_el_puntero
+C 0x182f recupera el A guardado
+C 0x1830 vuelve a los de antes: al VDP
+C 0x1831 guarda IX mientras llama a salta_a_hl y mueve_el_puntero
+C 0x1833 guarda IY mientras llama a salta_a_hl y mueve_el_puntero
+C 0x1837 al VDP
+C 0x183b al VDP
+C 0x183d los recuadros que hay en pantalla
+C 0x1841 el puntero
+C 0x1845 de donde se lee el puntero
+C 0x1848 -
+C 0x184b segun el mando, y sube sus cuatro bytes de sprite
+C 0x184e en cual esta el puntero, y lo resalta
+C 0x1851 en que recuadro esta
+C 0x1854 guarda el recuadro elegido
+C 0x1857 un punto a la izquierda, linea a linea
+C 0x185a las tres voces, la envolvente del ruido y al PSG
+C 0x185d IY otra vez, como en 0x1833
+C 0x185f IX otra vez, como en 0x1831
+C 0x1861 cambia al otro juego de registros
+C 0x1862 guarda A en el otro juego
+C 0x1863 HL otra vez, como en 0x182E
+C 0x1864 DE otra vez, como en 0x182D
+C 0x1865 BC otra vez, como en 0x182C
+C 0x1866 A y banderas otra vez, como en 0x182B
+C 0x1867 recupera el A guardado
+C 0x1868 vuelve a los de antes
+C 0x1869 HL otra vez, como en 0x1828
+C 0x186a DE otra vez, como en 0x1827
+C 0x186b BC otra vez, como en 0x1826
+C 0x186c A y banderas otra vez, como en 0x181F
+C 0x186d vuelven las interrupciones, y con ellas la musica
+C 0x186e fin de interrupcion_del_menu
+C 0x18ca 0xBF menos B
+C 0x18cc 0xBF menos B - B
+C 0x18cf A: solo los bits de 0xF8
+C 0x18d2 H a cero, para multiplicar solo L
+C 0x18d4 HL x 2, y quedan 2
+C 0x18d5 HL x 2, y quedan 1
+C 0x18d6 HL x 2, y ya esta
+C 0x18d8 A: solo los bits de 0x3F
+C 0x18dd A: solo los bits de 0xC0
+C 0x18df A: gira a la derecha
+C 0x18e0 A: gira a la derecha
+C 0x18e1 A: gira a la derecha
+C 0x18e2 A, junto con H a cero, para multiplicar solo L
+C 0x18e4 fin de linea_y_columna_a_vram
+C 0x18e5 A a cero, para que recuadro se mira
+C 0x18e6 guarda que recuadro se mira
+C 0x18ea guarda en que recuadro esta
+C 0x18ed la linea del recuadro
+C 0x18f0 es 0xFF? (la linea del recuadro)
+C 0x18f2 no: -
+C 0x18f4 su columna
+C 0x18f7 sale de mira_los_recuadros si es igual (su columna)
+C 0x18f8 su texto
+C 0x18fb su texto, byte alto
+C 0x18fe lee el byte que toca
+C 0x18ff 0x42?
+C 0x1901 si: adelante, a 0x191A: que recuadro se mira
+C 0x1903 sin acarreo si el puntero esta a esa altura
+C 0x1906 si: adelante, a 0x1917: Y si esta dentro, lo apunta
+C 0x1908 si esta resaltado
+C 0x190b es cero? (si esta resaltado)
+C 0x190c si: adelante, a 0x191A: que recuadro se mira
+C 0x190e los de un recuadro
+C 0x1911 si esta resaltado, a cero
+C 0x1915 adelante, a 0x191A: que recuadro se mira
+C 0x1917 Y si esta dentro, lo apunta
+C 0x191a que recuadro se mira
+C 0x191d que recuadro se mira + 1
+C 0x191e guarda que recuadro se mira
+C 0x1921 6: para sumarlo
+C 0x1924 IX, 6 mas: a lo que sigue
+C 0x1926 atras, a 0x18ED: la linea del recuadro
+C 0x1929 la linea del puntero
+C 0x192c la linea del recuadro
+C 0x192f si: adelante, a 0x1937: la linea del recuadro
+C 0x1931 la linea del recuadro
+C 0x1934 la linea del puntero: 8?
+C 0x1936 sale con las banderas de esa comparacion de mismo_renglon
+C 0x1937 la linea del recuadro
+C 0x193a la linea del puntero
+C 0x193d atras, a 0x1934
+C 0x193f su columna
+C 0x1942 x 8: su columna
+C 0x1943 x 8: su columna
+C 0x1944 x 8: su columna
+C 0x1945 su columna + su columna + su + su columna + su, a C
+C 0x1946 la columna del puntero
+C 0x1949 la columna del puntero, contra su columna + su columna + su + su
+C 0x194a si: adelante, a 0x1969: la columna del puntero
+C 0x194c su ancho
+C 0x194f x 8: su ancho
+C 0x1950 x 8: su ancho
+C 0x1951 x 8: su ancho
+C 0x1952 su ancho + su ancho + su + su ancho + + su columna + su columna + su + su
+C 0x1953 la columna del puntero
+C 0x1956 si: adelante, a 0x1971: si esta resaltado
+C 0x1958 que recuadro se mira
+C 0x195b guarda en que recuadro esta
+C 0x195e si esta resaltado
+C 0x1961 es cero? (si esta resaltado)
+C 0x1962 sale de mira_la_columna si no es cero: si esta resaltado
+C 0x1963 si esta resaltado: 0xFF
+C 0x1967 los de un recuadro
+C 0x1969 su columna + su columna + su + su columna + su, a A
+C 0x196a la columna del puntero
+C 0x196d su columna + su columna + su + su columna + su: 8?
+C 0x196f si: atras, a 0x195E: si esta resaltado
+C 0x1971 si esta resaltado
+C 0x1974 es cero? (si esta resaltado)
+C 0x1975 sale de mira_la_columna si es cero: si esta resaltado
+C 0x1976 si esta resaltado, a cero
+C 0x197a su columna
+C 0x197d x 8: su columna
+C 0x197e x 8: su columna
+C 0x197f x 8: su columna
+C 0x1980 su columna + su columna + su + su columna + su, a C
+C 0x1981 la linea del recuadro
+C 0x1984 de B y C a HL
+C 0x198b su ancho
+C 0x198e guarda HL: hace falta para otra cosa (al VDP)
+C 0x1992 al VDP
+C 0x1995 al VDP
+C 0x1997 tiempo muerto: el VDP no va mas deprisa
+C 0x1998 tiempo muerto: el VDP no va mas deprisa
+C 0x1999 a la VRAM
+C 0x199c guarda el color, dentro de la instruccion
+C 0x19a0 al VDP
+C 0x19a4 al VDP
+C 0x19a6 el numero se escribe aqui desde 0x199C: a la VRAM
+C 0x19a8 tiempo muerto: el VDP no va mas deprisa
+C 0x19a9 tiempo muerto: el VDP no va mas deprisa
+C 0x19aa a la VRAM
+C 0x19ae no: atras, a 0x1991: al VDP
+C 0x19b1 HL otra vez, como en 0x198E
+C 0x19b9 repite desde 0x198E, B vueltas: al VDP
+C 0x19bb fin de da_la_vuelta_a_los_colores
+C 0x19bc el mando leido
+C 0x19bf el mando leido, a B
+C 0x19c0 bit 0 del mando leido?
+C 0x19c2 dos puntos
+C 0x19c5 bit 1 de B?
+C 0x19c7 dos puntos
+C 0x19ca bit 2 de B?
+C 0x19cc dos puntos
+C 0x19cf bit 3 de B?
+C 0x19d1 dos puntos
+C 0x19d4 los cuatro bytes de su sprite
+C 0x19d7 0xBF, para guardarlo en los cuatro bytes de su sprite
+C 0x19d9 la linea del puntero
+C 0x19dc lo guarda en los cuatro bytes de su sprite
+C 0x19dd HL al byte siguiente de los cuatro bytes de su sprite
+C 0x19de la columna del puntero
+C 0x19e1 lo guarda en los cuatro bytes de su sprite
+C 0x19e5 HL, la direccion de la VRAM
+C 0x19e8 los cuatro bytes de su sprite
+C 0x19eb 4 vueltas
+C 0x19ed lee los cuatro bytes de su sprite
+C 0x19ee HL al byte siguiente de los cuatro bytes de su sprite
+C 0x19ef a la VRAM
+C 0x19f1 repite desde 0x19ED, 4 vueltas: a la VRAM
+C 0x19f3 fin de mueve_el_puntero
+C 0x19f4 la columna del puntero
+C 0x19f7 la columna del puntero: 0xF0?
+C 0x19f9 sale de puntero_a_la_derecha si es igual (la columna del puntero)
+C 0x19fa la columna del puntero + 2
+C 0x19fc guarda la columna del puntero
+C 0x19ff fin de puntero_a_la_derecha
+C 0x1a00 la columna del puntero
+C 0x1a03 es cero? (la columna del puntero)
+C 0x1a04 sale de puntero_a_la_izquierda si es cero: la columna del puntero
+C 0x1a05 A - 2
+C 0x1a07 guarda la columna del puntero
+C 0x1a0a fin de puntero_a_la_izquierda
+C 0x1a0b la linea del puntero
+C 0x1a0e la linea del puntero: 0xBF?
+C 0x1a10 sale de puntero_abajo si es igual (la linea del puntero)
+C 0x1a11 la linea del puntero + 2
+C 0x1a13 guarda la linea del puntero
+C 0x1a16 fin de puntero_abajo
+C 0x1a17 la linea del puntero
+C 0x1a1a la linea del puntero: 0x2F?
+C 0x1a1c sale de puntero_arriba si es igual (la linea del puntero)
+C 0x1a1d la linea del puntero - 2
+C 0x1a1f guarda la linea del puntero
+C 0x1a22 fin de puntero_arriba
+C 0x1a25 fin de palanca_kempston
+C 0x1a26 las del Spectrum
+C 0x1a2a las de la tabla IY, a los bits de A
+C 0x1a37 las del Spectrum
+C 0x1a3b las de la tabla IY, a los bits de A
+C 0x1a4b T, O, P, O
+C 0x1a4f 4 vueltas
+C 0x1a51 guarda BC mientras llama a dibujo_de_la_letra y una_letra_en_grande
+C 0x1a55 HL, sus ocho bytes
+C 0x1a58 ocho por ocho bolas
+C 0x1a5b IX al byte siguiente
+C 0x1a5d BC otra vez, como en 0x1A51
+C 0x1a5e repite desde 0x1A51, 4 vueltas: HL, sus ocho bytes
+C 0x1a60 fin de escribe_topo_en_grande
+C 0x1a61 guarda DE mientras llama a apunta_para_escribir_de y apunta_para_escribir
+C 0x1a62 8 vueltas
+C 0x1a64 guarda DE mientras llama a apunta_para_escribir_de y apunta_para_escribir
+C 0x1a65 lee el byte que toca
+C 0x1a68 A: a la izquierda, con el acarreo
+C 0x1a69 no: adelante, a 0x1A95
+C 0x1a6b guarda A y banderas mientras llama a apunta_para_escribir_de y apunta_para_escribir
+C 0x1a6c guarda DE mientras llama a apunta_para_escribir_de y apunta_para_escribir
+C 0x1a6d guarda BC mientras llama a apunta_para_escribir_de y apunta_para_escribir
+C 0x1a6e guarda HL mientras llama a apunta_para_escribir_de y apunta_para_escribir
+C 0x1a6f guarda DE, que saldra en HL
+C 0x1a70 DE, la direccion de la VRAM
+C 0x1a73 seis lineas
+C 0x1a76 6 vueltas
+C 0x1a78 lee seis lineas
+C 0x1a79 a la VRAM
+C 0x1a7b HL al byte siguiente de seis lineas
+C 0x1a7c repite desde 0x1A78, 6 vueltas: a la VRAM
+C 0x1a7e HL, con lo que habia en DE
+C 0x1a7f 8192: para sumarlo
+C 0x1a82 HL + 8192: para sumarlo
+C 0x1a83 HL, la direccion de la VRAM
+C 0x1a86 seis lineas
+C 0x1a89 6 vueltas
+C 0x1a8b lee seis lineas
+C 0x1a8c HL al byte siguiente de seis lineas
+C 0x1a8d a la VRAM
+C 0x1a8f repite desde 0x1A8B, 6 vueltas: a la VRAM
+C 0x1a91 HL otra vez, como en 0x1A6E
+C 0x1a92 BC otra vez, como en 0x1A6D
+C 0x1a93 DE otra vez, como en 0x1A6C
+C 0x1a94 A y banderas otra vez, como en 0x1A6B
+C 0x1a95 guarda A en el otro juego
+C 0x1a9e recupera el A guardado
+C 0x1aa0 no: atras, a 0x1A68
+C 0x1aa2 HL al byte siguiente, para la proxima
+C 0x1aa3 DE otra vez, como en 0x1A64
+C 0x1aac repite desde 0x1A64, 8 vueltas
+C 0x1aae DE otra vez, como en 0x1A61
+C 0x1ab1 fin de una_letra_en_grande
+C 0x1acb sin interrupciones: va a usar la pila o el VDP
+C 0x1acf variables, letrero y mandos
+C 0x1ebd A a cero, para borra la ficha de la voz A y le apunta
+C 0x1ebe la partitura, primera voz
+C 0x1ec1 borra la ficha de la voz A y le apunta la partitura DE
+C 0x1ec5 la partitura, segunda voz
+C 0x1ec8 borra la ficha de la voz A y le apunta la partitura DE
+C 0x1ecc la partitura, tercera voz
+C 0x1ecf borra la ficha de la voz A y le apunta la partitura DE
+C 0x1ed2 A a cero, para borra la ficha de la voz A y le apunta
+C 0x1ed6 borra la ficha de la voz A y le apunta la partitura DE
+C 0x1eda borra la ficha de la voz A y le apunta la partitura DE
+C 0x1ede borra la ficha de la voz A y le apunta la partitura DE
+C 0x1ee2 fin de calla_la_musica
+C 0x1ee3 sin interrupciones: va a usar la pila o el VDP
+C 0x1eed 255 bytes
+C 0x1ef0 guarda 255 bytes, byte alto
+C 0x1ef1 copia BC bytes de HL a DE
+C 0x1ef3 A a cero, para el punto del letrero
+C 0x1ef4 guarda el punto del letrero
+C 0x1ef7 guarda si juegan dos
+C 0x1efa lo que pasa por abajo del menu
+C 0x1efd guarda por que letra va el letrero
+C 0x1f00 la rutina: sigue en elige_mandos_de_los_dos
+C 0x1f03 guarda de donde se lee el puntero
+C 0x1f06 SCREEN 2, con la VRAM limpia
+C 0x1f0b borra los puntos y pone el color A, los tres tercios
+C 0x1f0e cinco lineas
+C 0x1f11 las tres voces
+C 0x1f14 las cuatro letras, con una bola en cada punto
+C 0x1f17 A a cero, para se borra y no se usa
+C 0x1f18 guarda se borra y no se usa
+C 0x1f1b guarda se borra y no se usa
+C 0x1f1e cuatro
+C 0x1f22 guarda los recuadros que hay en pantalla
+C 0x1f26 las opciones de la tabla IY
+C 0x1f29 sin uso
+C 0x1f2c HL, la rutina que ira en 0x38
+C 0x1f2f sprites de 16 por 16
+C 0x1f38 la rutina: puntero, recuadros, letrero y musica
+C 0x1f3b HL, la rutina que ira en 0x38
+C 0x1f3e el recuadro elegido
+C 0x1f41 es 0xFF? (el recuadro elegido)
+C 0x1f43 si: atras, a 0x1F3E: el recuadro elegido
+C 0x1f45 guarda A en el otro juego: el mando leido
+C 0x1f46 el mando leido
+C 0x1f49 bit 4 del mando leido?
+C 0x1f4b no: atras, a 0x1F3E: el recuadro elegido
+C 0x1f4d recupera el A guardado: joystick 2 o redefinir
+C 0x1f4e es cero? (el mando leido)
+C 0x1f4f no: opcion 2
+C 0x1f51 joystick 2 o redefinir
+C 0x1f54 -
+C 0x1f57 lo pinta y arranca la musica
+C 0x1f59 1?
+C 0x1f5b no: opcion 3
+C 0x1f5d primero uno y luego el otro
+C 0x1f60 -
+C 0x1f63 lo pinta y arranca la musica
+C 0x1f65 2?
+C 0x1f67 no: opcion 4
+C 0x1f69 dieciseis equipos y la salida
+C 0x1f6c -
+C 0x1f6f lo pinta y arranca la musica
+C 0x1f71 3?
+C 0x1f73 no: hasta que se pulse encima de una opcion
+C 0x1f75 las tres, a una partitura vacia
+C 0x1f78 sin interrupciones mientras: -
+C 0x1f79 -
+C 0x1f7c al otro programa
+C 0x1f7f por donde se entra al partido
+C 0x1f82 salta a por donde se entra al partido
+C 0x1f87 si juegan dos
+C 0x1f8d es cero? (si juegan dos)
+C 0x1f8e si: adelante, a 0x1FAD: fila y bit de las cinco
+C 0x1f90 fila y bit
+C 0x1f93 las teclas del equipo 1
+C 0x1f96 10 bytes
+C 0x1f99 copia fila y bit en: las teclas del equipo 1
+C 0x1f9b fila y bit de las cinco
+C 0x1f9e las teclas del equipo 2
+C 0x1fa1 10 bytes
+C 0x1fa4 copia fila y bit de las cinco en: las teclas del equipo 2
+C 0x1fa6 que tipo de mando
+C 0x1fac fin de pasa_los_mandos
+C 0x1fad fila y bit de las cinco
+C 0x1fb0 las teclas del equipo 1
+C 0x1fb3 10 bytes
+C 0x1fb6 copia fila y bit de las cinco en: las teclas del equipo 1
+C 0x1fb8 fila y bit
+C 0x1fbb las teclas del equipo 2
+C 0x1fbe 10 bytes
+C 0x1fc1 copia fila y bit en: las teclas del equipo 2
+C 0x1fc3 que tipo de mando
+C 0x1fc9 fin de pasa_los_mandos
+C 0x1fca sin interrupciones mientras: -
+C 0x1fcb -
+C 0x1fce A a cero, para si juegan dos
+C 0x1fcf guarda si juegan dos
+C 0x1fd2 guarda el mando leido
+C 0x1fd7 lo mismo sin tocar el tercio de abajo
+C 0x1fda tres menus de dos opciones, con sus textos
+C 0x1fde guarda los recuadros que hay en pantalla
+C 0x1fe2 las opciones de la tabla IY
+C 0x1fe5 sprites de 16 por 16
+C 0x1fe8 la rutina: puntero, recuadros, letrero y musica
+C 0x1feb HL, la rutina que ira en 0x38
+C 0x1fee el mando leido
+C 0x1ff1 bit 4 del mando leido?
+C 0x1ff3 no: atras, a 0x1FEE: el mando leido
+C 0x1ff5 el recuadro elegido
+C 0x1ff8 es 0xFF? (el recuadro elegido)
+C 0x1ffa si: atras, a 0x1FEE: el mando leido
+C 0x1ffc es cero? (el recuadro elegido)
+C 0x1ffd no: adelante, a 0x2002
+C 0x1fff del primero
+C 0x2002 A: a la derecha: el bit 0 sale al acarreo
+C 0x2003 no: atras, a 0x1FE8: la rutina
+C 0x2005 -
+C 0x200e sin interrupciones mientras: -
+C 0x200f -
+C 0x2012 A a cero, para el mando del equipo 1
+C 0x2013 guarda el mando del equipo 1
+C 0x2018 lo mismo sin tocar el tercio de abajo
+C 0x201b de cada jugador
+C 0x2021 color, letras y cero
+C 0x2024 fila y bit
+C 0x2027 lo escribe dentro de la instruccion de 0x211D
+C 0x2030 40 vueltas
+C 0x2032 guarda HL mientras llama a lee_la_palabra
+C 0x2033 HL = lo que hay en HL
+C 0x2038 HL otra vez: el mando leido
+C 0x2039 HL + DE
+C 0x203a repite desde 0x2032, 40 vueltas: HL = lo que hay en HL
+C 0x203c A a cero, para el mando leido
+C 0x203d guarda el mando leido
+C 0x2040 guarda que tecla se redefine
+C 0x2043 linea, columna, ancho, estado y su letra, cuarenta veces
+C 0x2047 guarda los recuadros que hay en pantalla
+C 0x204b las opciones de la tabla IY
+C 0x204e sprites de 16 por 16
+C 0x2051 la rutina: puntero, recuadros, letrero y musica
+C 0x2054 HL, la rutina que ira en 0x38
+C 0x2057 las teclas nuevas
+C 0x205b que tecla se redefine
+C 0x205e x 2: que tecla se redefine
+C 0x205f que tecla se redefine + que tecla se redefine, a L
+C 0x2062 donde esta cada uno
+C 0x2065 HL + donde esta cada uno
+C 0x2066 HL = lo que hay en HL
+C 0x206c color, letras y cero
+C 0x206f el mando leido
+C 0x2072 bit 4 del mando leido?
+C 0x2074 no: atras, a 0x206F: el mando leido
+C 0x2076 el recuadro elegido
+C 0x2079 es 0xFF? (el recuadro elegido)
+C 0x207b si: atras, a 0x206F: el mando leido
+C 0x207d guarda A y banderas mientras llama a lee_la_palabra y linea_y_columna_a_vram
+C 0x207e linea, columna, ancho, estado y su letra, cuarenta veces
+C 0x2081 x 2: el recuadro elegido
+C 0x2082 el recuadro elegido + el recuadro elegido, a E
+C 0x2083 x 2: el recuadro elegido
+C 0x2084 el recuadro elegido + el + el recuadro + el recuadro elegido + el recuadro
+C 0x2085 el recuadro elegido + el + el + el recuadro, a E
+C 0x2086 D a cero: solo cuenta E
+C 0x2088 linea + DE
+C 0x2089 guarda HL mientras llama a lee_la_palabra
+C 0x208c linea + DE
+C 0x208d HL = lo que hay en HL
+C 0x2092 HL otra vez, como en 0x2089
+C 0x2094 HL al byte siguiente, que es el que toca
+C 0x2095 lee el byte que toca
+C 0x2096 HL al byte siguiente, para la proxima
+C 0x2097 guarda HL mientras llama a linea_y_columna_a_vram
+C 0x2098 la columna, por dos
+C 0x2099 por cuatro
+C 0x209a ocho puntos por columna
+C 0x209c de B y C a HL
+C 0x209f 8192: para sumarlo
+C 0x20a2 HL + 8192: para sumarlo
+C 0x20a3 HL pasa a DE, y al reves
+C 0x20a8 lee el byte que toca
+C 0x20a9 lo escribe dentro de la instruccion de 0x20B1
+C 0x20ac HL otra vez: DE, la direccion de la VRAM
+C 0x20ae DE, la direccion de la VRAM
+C 0x20b1 el numero se escribe aqui desde 0x20A9
+C 0x20b3 a la VRAM
+C 0x20b8 a la VRAM
+C 0x20bd a la VRAM
+C 0x20c2 a la VRAM
+C 0x20c7 a la VRAM
+C 0x20cc a la VRAM
+C 0x20d1 a la VRAM
+C 0x20d6 a la VRAM
+C 0x20e0 repite desde 0x20AE, B vueltas: DE, la direccion de la VRAM
+C 0x20e2 A y banderas otra vez: bit y fila de las cuarenta
+C 0x20e3 x 2: A y banderas otra vez
+C 0x20e4 bit y fila de las cuarenta
+C 0x20e8 D a cero: solo cuenta E
+C 0x20ea bit y fila de las cuarenta + DE
+C 0x20eb HL = lo que hay en HL
+C 0x20f4 IX al byte siguiente
+C 0x20f6 IX al byte siguiente
+C 0x20f8 A a cero, para el mando leido
+C 0x20f9 guarda el mando leido
+C 0x20fd guarda en que recuadro esta
+C 0x2100 guarda el recuadro elegido
+C 0x2103 que tecla se redefine
+C 0x2106 que tecla se redefine + 1
+C 0x2107 guarda que tecla se redefine
+C 0x210a que tecla se redefine: 5?
+C 0x210c no: fuego, abajo, arriba, izquierda y derecha
+C 0x210f A a cero, para el mando leido
+C 0x2110 guarda el mando leido
+C 0x2114 guarda en que recuadro esta
+C 0x2117 guarda el recuadro elegido
+C 0x211a las teclas nuevas
+C 0x2120 10 bytes
+C 0x2123 copia las teclas nuevas
+C 0x2125 fin de redefine_una_tecla
+C 0x2126 sin interrupciones mientras: -
+C 0x2127 -
+C 0x212a A a cero, para el mando del equipo 2
+C 0x212b guarda el mando del equipo 2
+C 0x2130 lo mismo sin tocar el tercio de abajo
+C 0x2139 color, letras y cero
+C 0x213c fila y bit de las cinco
+C 0x213f atras, a 0x2027: 40 vueltas
+C 0x2142 la rutina: un puerto del Spectrum
+C 0x2145 guarda el mando del primero
+C 0x2148 2, para el mando del equipo 1
+C 0x214a guarda el mando del equipo 1
+C 0x214d fin de primero_con_joystick
+C 0x214e la rutina: un puerto del Spectrum
+C 0x2151 guarda el mando del segundo
+C 0x2154 2, para el mando del equipo 2
+C 0x2156 guarda el mando del equipo 2
+C 0x2159 fin de segundo_con_joystick
+C 0x2172 sin interrupciones mientras: el mando leido
+C 0x2173 A a cero, para el mando leido
+C 0x2174 guarda el mando leido
+C 0x2177 fin de suelta_el_boton
+C 0x21a4 sin interrupciones mientras: -
+C 0x21a5 -
+C 0x21a8 A a cero, para el mando leido
+C 0x21a9 guarda el mando leido
+C 0x21ad guarda si juegan dos
+C 0x21be lo mismo sin tocar el tercio de abajo
+C 0x21c1 de cada jugador
+C 0x21c7 color, letras y cero
+C 0x21ce guarda los recuadros que hay en pantalla
+C 0x21d2 las opciones de la tabla IY
+C 0x21d5 sprites de 16 por 16
+C 0x21d8 la rutina: puntero, recuadros, letrero y musica
+C 0x21db HL, la rutina que ira en 0x38
+C 0x21de el mando leido
+C 0x21e1 bit 4 del mando leido?
+C 0x21e3 no: atras, a 0x21DE: el mando leido
+C 0x21e5 el recuadro elegido
+C 0x21e8 es 0xFF? (el recuadro elegido)
+C 0x21ea si: atras, a 0x21DE: el mando leido
+C 0x21ec es cero? (el recuadro elegido)
+C 0x21ed no: adelante, a 0x21F9: del primero
+C 0x21ef -
+C 0x21f7 adelante, a 0x2204: -
+C 0x21f9 A: a la derecha: el bit 0 sale al acarreo
+C 0x21fa no: atras, a 0x21DE: el mando leido
+C 0x21fc del primero
+C 0x2204 sin interrupciones mientras: -
+C 0x2205 -
+C 0x2208 A a cero, para el mando leido
+C 0x2209 guarda el mando leido
+C 0x220d guarda el recuadro elegido
+C 0x2212 lo mismo sin tocar el tercio de abajo
+C 0x221b color, letras y cero
+C 0x2222 guarda los recuadros que hay en pantalla
+C 0x2226 las opciones de la tabla IY
+C 0x2229 sprites de 16 por 16
+C 0x222c la rutina: puntero, recuadros, letrero y musica
+C 0x222f HL, la rutina que ira en 0x38
+C 0x2232 el mando leido
+C 0x2235 bit 4 del mando leido?
+C 0x2237 no: atras, a 0x2232: el mando leido
+C 0x2239 el recuadro elegido
+C 0x223c es 0xFF? (el recuadro elegido)
+C 0x223e si: atras, a 0x2232: el mando leido
+C 0x2240 es cero? (el recuadro elegido)
+C 0x2241 no: adelante, a 0x224C: del segundo
+C 0x2243 -
+C 0x224b fin de elige_mandos_de_los_dos
+C 0x224c A: a la derecha: el bit 0 sale al acarreo
+C 0x224d no: atras, a 0x2232: el mando leido
+C 0x224f del segundo
+C 0x2257 fin de elige_mandos_de_los_dos
+C 0x2258 guarda IY mientras llama a lee_cinco_teclas
+C 0x225a fila y bit
+C 0x225e las de la tabla IY, a los bits de A
+C 0x2261 guarda el mando leido
+C 0x2264 IY otra vez, como en 0x2258
+C 0x2266 fin de elige_mandos_de_los_dos
+C 0x2269 al VDP
+C 0x226d al VDP
+C 0x226f el puntero
+C 0x227c los cuatro bytes de su sprite
+C 0x227f 0xBF menos B
+C 0x2281 0xBF menos B - B
+C 0x2282 lo guarda en los cuatro bytes de su sprite
+C 0x2283 HL al byte siguiente de los cuatro bytes de su sprite
+C 0x2284 guarda C en los cuatro bytes de su sprite
+C 0x2288 HL, la direccion de la VRAM
+C 0x228b 16 por 16 puntos
+C 0x228e 32 vueltas
+C 0x2290 lee 16 por 16 puntos
+C 0x2291 HL al byte siguiente de 16 por 16 puntos
+C 0x2292 a la VRAM
+C 0x2294 repite desde 0x2290, 32 vueltas: a la VRAM
+C 0x2299 HL, la direccion de la VRAM
+C 0x229c los cuatro bytes de su sprite
+C 0x229f 4 vueltas
+C 0x22a1 lee los cuatro bytes de su sprite
+C 0x22a2 HL al byte siguiente de los cuatro bytes de su sprite
+C 0x22a3 a la VRAM
+C 0x22a5 repite desde 0x22A1, 4 vueltas: a la VRAM
+C 0x22a7 fin de ensenia_el_puntero
+C 0x22ac la linea del recuadro
+C 0x22af es 0xFF? (la linea del recuadro)
+C 0x22b1 no: adelante, a 0x22B7: la linea del recuadro
+C 0x22b3 su columna
+C 0x22b6 sale de escribe_los_recuadros si es igual (su columna)
+C 0x22b7 la linea del recuadro
+C 0x22ba su columna
+C 0x22bd x 8: su columna
+C 0x22be x 8: su columna
+C 0x22bf x 8: su columna
+C 0x22c0 su columna + su columna + su + su columna + su, a C
+C 0x22c1 de B y C a HL
+C 0x22c4 HL pasa a DE: de B y C a HL
+C 0x22c5 su texto
+C 0x22c8 su texto, byte alto
+C 0x22cb color, letras y cero
+C 0x22ce si esta resaltado, a cero
+C 0x22d2 6: para sumarlo
+C 0x22d5 IY, 6 mas: a lo que sigue
+C 0x22d7 las opciones de la tabla IY
+C 0x22d9 cinco lineas
+C 0x22df color, letras y cero
+C 0x22e8 color, letras y cero
+C 0x22f1 color, letras y cero
+C 0x22fa color, letras y cero
+C 0x2303 lee el byte que toca: el color del texto
+C 0x2304 guarda el color del texto
+C 0x2307 HL al byte siguiente, que es el que toca
+C 0x2308 lee el byte que toca
+C 0x2309 mira si A es cero
+C 0x230a sale de escribe_un_texto si es cero
+C 0x230b guarda HL mientras llama a dibujo_de_la_letra y escribe_una_letra
+C 0x230c HL, sus ocho bytes
+C 0x230f puntos y color
+C 0x2312 HL otra vez, como en 0x230B
+C 0x2313 HL al byte siguiente, para la proxima
+C 0x2314 atras, a 0x2308: HL, sus ocho bytes
+C 0x2316 HL pasa a DE, y al reves
+C 0x2317 guarda HL mientras llama a apunta_para_escribir
+C 0x2318 HL, la direccion de la VRAM
+C 0x231b 8 vueltas
+C 0x231d lee el byte que toca: a la VRAM
+C 0x231e a la VRAM
+C 0x2320 DE al byte siguiente, para la proxima
+C 0x2321 repite desde 0x231D, 8 vueltas: a la VRAM
+C 0x2323 HL otra vez: HL, la direccion de la VRAM
+C 0x2324 guarda HL mientras llama a apunta_para_escribir
+C 0x2325 8192: para sumarlo
+C 0x2328 HL + 8192: para sumarlo
+C 0x2329 HL, la direccion de la VRAM
+C 0x232e el color del texto
+C 0x2331 el color del texto, a L
+C 0x2332 lee el byte que toca: 8 vueltas
+C 0x2333 8 vueltas
+C 0x2335 a la VRAM
+C 0x2338 repite desde 0x2335, 8 vueltas: a la VRAM
+C 0x233a HL otra vez, como en 0x2324
+C 0x233b 64: para sumarlo
+C 0x233e HL + 64: para sumarlo
+C 0x233f HL pasa a DE, y al reves
+C 0x2340 fin de escribe_una_letra
+C 0x2432 por que letra va el letrero
+C 0x2439 HL, sus ocho bytes
+C 0x243c HL pasa a DE: HL, sus ocho bytes
+C 0x2441 lo escribe dentro de la instruccion de 0x24B4
+C 0x2444 el punto del letrero
+C 0x2447 el punto del letrero + 1
+C 0x2448 lo escribe dentro de la instruccion de 0x244E
+C 0x244d lee el byte que toca
+C 0x244e el numero se escribe aqui desde 0x2448: el punto del letrero
+C 0x2450 el punto del letrero: a la izquierda, con el acarreo
+C 0x2451 el numero se escribe aqui desde 0x2448 - 1
+C 0x2452 no: atras, a 0x2450
+C 0x2455 .: a la izquierda, con el acarreo
+C 0x2458 .: a la izquierda, con el acarreo
+C 0x245b .: a la izquierda, con el acarreo
+C 0x245e .: a la izquierda, con el acarreo
+C 0x2461 .: a la izquierda, con el acarreo
+C 0x2464 .: a la izquierda, con el acarreo
+C 0x2467 .: a la izquierda, con el acarreo
+C 0x246a .: a la izquierda, con el acarreo
+C 0x246d .: a la izquierda, con el acarreo
+C 0x2470 .: a la izquierda, con el acarreo
+C 0x2473 .: a la izquierda, con el acarreo
+C 0x2476 .: a la izquierda, con el acarreo
+C 0x2479 .: a la izquierda, con el acarreo
+C 0x247c .: a la izquierda, con el acarreo
+C 0x247f .: a la izquierda, con el acarreo
+C 0x2482 .: a la izquierda, con el acarreo
+C 0x2485 .: a la izquierda, con el acarreo
+C 0x2488 .: a la izquierda, con el acarreo
+C 0x248b .: a la izquierda, con el acarreo
+C 0x248e .: a la izquierda, con el acarreo
+C 0x2491 .: a la izquierda, con el acarreo
+C 0x2494 .: a la izquierda, con el acarreo
+C 0x2497 .: a la izquierda, con el acarreo
+C 0x249a .: a la izquierda, con el acarreo
+C 0x249d .: a la izquierda, con el acarreo
+C 0x24a0 .: a la izquierda, con el acarreo
+C 0x24a3 .: a la izquierda, con el acarreo
+C 0x24a6 .: a la izquierda, con el acarreo
+C 0x24a9 .: a la izquierda, con el acarreo
+C 0x24ac .: a la izquierda, con el acarreo
+C 0x24af .: a la izquierda, con el acarreo
+C 0x24b2 .: a la izquierda, con el acarreo
+C 0x24b4 el numero se escribe aqui desde 0x2441 y 0x24B9
+C 0x24b6 el numero se escribe aqui desde 0x2441 y 0x24B9 + 0x20
+C 0x24b8 el numero se escribe aqui desde 0x2441 y 0x24B9, a L
+C 0x24b9 lo escribe dentro de la instruccion de 0x24B4
+C 0x24bc DE al byte siguiente, para la proxima
+C 0x24bd repite desde 0x244D, 8 vueltas
+C 0x24bf el punto del letrero
+C 0x24c2 el punto del letrero + 1
+C 0x24c3 el punto del letrero: solo los bits de 7
+C 0x24c5 guarda el punto del letrero
+C 0x24c8 no: adelante, a 0x24DF: 32 vueltas
+C 0x24ca IX al byte siguiente: por que letra va el letrero
+C 0x24cf es 0xFF?
+C 0x24d1 si: adelante, a 0x24D9: lo que pasa por abajo del menu
+C 0x24d3 guarda por que letra va el letrero
+C 0x24d7 adelante, a 0x24DF: 32 vueltas
+C 0x24d9 lo que pasa por abajo del menu
+C 0x24dc guarda por que letra va el letrero
+C 0x24e5 32 vueltas
+C 0x24e7 32 vueltas, a C
+C 0x24e8 HL, la direccion de la VRAM
+C 0x24eb guarda DE: hace falta para otra cosa (a la VRAM)
+C 0x24ec lee el byte que toca: a la VRAM
+C 0x24ed a la VRAM
+C 0x24f3 lee el byte que toca: a la VRAM
+C 0x24f4 a la VRAM
+C 0x24fa lee el byte que toca: a la VRAM
+C 0x24fb a la VRAM
+C 0x2501 lee el byte que toca: a la VRAM
+C 0x2502 a la VRAM
+C 0x2508 lee el byte que toca: a la VRAM
+C 0x2509 a la VRAM
+C 0x250f lee el byte que toca: a la VRAM
+C 0x2510 a la VRAM
+C 0x2516 lee el byte que toca: a la VRAM
+C 0x2517 a la VRAM
+C 0x251d lee el byte que toca: a la VRAM
+C 0x251e a la VRAM
+C 0x2520 DE otra vez, como en 0x24EB
+C 0x2523 A + 0x40
+C 0x252a repite desde 0x24E8, 32 vueltas: HL, la direccion de la VRAM
+C 0x252c fin de mueve_el_letrero
+C 0x29c6 guarda A y banderas mientras llama a multiplica
+C 0x29c7 guarda DE mientras llama a multiplica
+C 0x29cb HL = A por DE
+C 0x29ce las fichas de las voces
+C 0x29d1 HL + las fichas de las voces
+C 0x29d2 guarda HL: el bucle lo gasta
+C 0x29d3 A a cero, y sin acarreo
+C 0x29d4 46 vueltas
+C 0x29d6 lo guarda donde apunta HL
+C 0x29d7 HL al byte siguiente, para la proxima
+C 0x29d8 repite desde 0x29D6, 46 vueltas
+C 0x29da HL otra vez, como en 0x29D2
+C 0x29db DE otra vez, como en 0x29C7
+C 0x29dd HL al byte siguiente, que es el que toca
+C 0x29df HL al byte siguiente, que es el que toca
+C 0x29e1 HL al byte siguiente, que es el que toca
+C 0x29e3 A y banderas otra vez, como en 0x29C6
+C 0x29e4 fin de prepara_la_voz
+C 0x29e5 guarda A y banderas mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x29e8 A a cero, y sin acarreo
+C 0x29e9 las fichas de las voces
+C 0x29ed la copia de los registros del PSG
+C 0x29f0 la copia de los volumenes
+C 0x29f3 guarda A y banderas mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x29f4 guarda HL mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x29f5 guarda DE mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x29f6 guarda BC mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x29f7 guarda que voz es
+C 0x29fa lo que queda de la nota
+C 0x29fd lo que queda, byte alto
+C 0x2a00 no: un cuadro menos de esta nota
+C 0x2a03 A a cero, para pone los bits de esta voz en el registro 7
+C 0x2a04 pone los bits de esta voz en el registro 7
+C 0x2a07 por donde va la partitura
+C 0x2a0a por donde va, byte alto
+C 0x2a0d BC es cero? (por donde va, byte alto)
+C 0x2a0e cero si los dos bytes de BC lo son
+C 0x2a0f si: volumen y periodo de esta voz, a la copia de los registros
+C 0x2a13 0x80?
+C 0x2a15 si: saca su periodo de la tabla, con el transporte de la voz
+C 0x2a18 A - 0x80
+C 0x2a1a la rutina de cada orden, de 0x80 a 0x8E
+C 0x2a1d HL, la palabra A de la tabla HL
+C 0x2a20 salta a donde diga HL
+C 0x2a21 guarda A y banderas mientras llama a transporte_de_la_voz
+C 0x2a22 HL, donde se guarda
+C 0x2a25 A y banderas otra vez: el periodo del PSG para cada nota, 96
+C 0x2a27 el periodo del PSG para cada nota, 96
+C 0x2a2a HL, la palabra A de la tabla HL
+C 0x2a2d guarda el periodo
+C 0x2a30 guarda el periodo, byte alto
+C 0x2a33 BC, uno mas
+C 0x2a34 si hay tono o ruido
+C 0x2a37 pone los bits de esta voz en el registro 7
+C 0x2a3a carga las dos partes de la envolvente de volumen
+C 0x2a3d lo que suma la envolvente al volumen, a cero
+C 0x2a41 carga las tres partes de la envolvente de tono
+C 0x2a44 lo que suma la envolvente al periodo, a cero
+C 0x2a48 lo que suma al periodo, byte alto, a cero
+C 0x2a4c guarda por donde va la partitura
+C 0x2a4f guarda por donde va, byte alto
+C 0x2a52 la duracion de las notas
+C 0x2a55 la duracion, byte alto
+C 0x2a58 guarda lo que queda de la nota
+C 0x2a5b guarda lo que queda, byte alto
+C 0x2a5e lo que queda de la nota
+C 0x2a61 lo que queda, byte alto
+C 0x2a64 HL, al byte de antes
+C 0x2a65 guarda lo que queda de la nota
+C 0x2a68 guarda lo que queda, byte alto
+C 0x2a6b IX pasa a IY
+C 0x2a6d y ya esta en IY
+C 0x2a73 espera del volumen
+C 0x2a76 espera del volumen: es cero?
+C 0x2a77 si: adelante, a 0x2A80: escalones de volumen que quedan
+C 0x2a79 espera del volumen - 1
+C 0x2a7a guarda espera del volumen
+C 0x2a7e adelante, a 0x2AA1: mira el bit 0: que envolventes dan vueltas
+C 0x2a80 escalones de volumen que quedan
+C 0x2a83 escalones de volumen que quedan: es cero?
+C 0x2a84 si: adelante, a 0x2A9C
+C 0x2a86 escalones de volumen que quedan - 1
+C 0x2a87 guarda escalones de volumen que quedan
+C 0x2a8a lo que suma la envolvente al volumen
+C 0x2a8d lo que suma cada escalon de volumen
+C 0x2a90 guarda lo que suma la envolvente al volumen
+C 0x2a93 cuadros por escalon de volumen
+C 0x2a96 guarda espera del volumen
+C 0x2a9a adelante, a 0x2AA1: mira el bit 0: que envolventes dan vueltas
+C 0x2a9c IY al byte siguiente
+C 0x2a9f no: una de las dos partes de la envolvente de volumen
+C 0x2aa2 A es cero?
+C 0x2aa3 no: adelante, a 0x2AAC: espera del tono
+C 0x2aa5 mira el bit 0: que envolventes dan vueltas
+C 0x2aa9 carga las dos partes de la envolvente de volumen
+C 0x2aac IX pasa a IY
+C 0x2aae y ya esta en IY
+C 0x2ab4 espera del tono
+C 0x2ab7 espera del tono: es cero?
+C 0x2ab8 si: adelante, a 0x2AC1: escalones de tono que quedan
+C 0x2aba espera del tono - 1
+C 0x2abb guarda espera del tono
+C 0x2abf adelante, a 0x2B0C: mira el bit 1: que envolventes dan vueltas
+C 0x2ac1 escalones de tono que quedan
+C 0x2ac4 escalones de tono que quedan: es cero?
+C 0x2ac5 si: adelante, a 0x2B07
+C 0x2ac7 escalones de tono que quedan - 1
+C 0x2ac8 guarda escalones de tono que quedan
+C 0x2acb lo que suma cada escalon de tono
+C 0x2ace lo que suma cada escalon de tono: es cero?
+C 0x2acf el tono sube
+C 0x2ad2 lo que suma cada escalon de tono
+C 0x2ad6 lo que suma cada escalon de tono + 1
+C 0x2ad7 lo que suma cada escalon de tono, a E
+C 0x2ad8 lo que suma la envolvente al periodo
+C 0x2adb lo que suma la envolvente al periodo - lo que suma cada escalon de tono
+C 0x2adc guarda lo que suma la envolvente al periodo
+C 0x2adf lo que suma al periodo, byte alto
+C 0x2ae2 lo que suma al periodo, byte alto - 0, con el acarreo
+C 0x2ae4 lo que suma al periodo, byte alto: solo los bits de 0x0F
+C 0x2ae6 guarda lo que suma al periodo, byte alto
+C 0x2ae9 adelante, a 0x2AFE: cuadros por escalon de tono
+C 0x2aeb lo que suma la envolvente al periodo
+C 0x2aee lo que suma cada escalon de tono
+C 0x2af1 guarda lo que suma la envolvente al periodo
+C 0x2af4 lo que suma al periodo, byte alto
+C 0x2af7 lo que suma al periodo, byte alto + 0, con el acarreo
+C 0x2af9 lo que suma al periodo, byte alto: solo los bits de 0x0F
+C 0x2afb guarda lo que suma al periodo, byte alto
+C 0x2afe cuadros por escalon de tono
+C 0x2b01 guarda espera del tono
+C 0x2b05 adelante, a 0x2B0C: mira el bit 1: que envolventes dan vueltas
+C 0x2b07 IY al byte siguiente
+C 0x2b0a no: una de las tres partes de la envolvente de tono
+C 0x2b0d A es cero?
+C 0x2b0e no: volumen y periodo de esta voz, a la copia de los registros
+C 0x2b10 mira el bit 1: que envolventes dan vueltas
+C 0x2b14 carga las tres partes de la envolvente de tono
+C 0x2b17 BC otra vez: el volumen
+C 0x2b18 DE otra vez: el volumen
+C 0x2b19 HL otra vez: el volumen
+C 0x2b1a el volumen
+C 0x2b1d lo que suma la envolvente al volumen
+C 0x2b20 el volumen: solo los bits de 0x0F
+C 0x2b22 lo guarda donde apunta HL: lo que suma la envolvente al volumen
+C 0x2b23 el periodo
+C 0x2b26 lo que suma la envolvente al periodo
+C 0x2b29 lo guarda donde apunta DE: lo que suma la envolvente al periodo
+C 0x2b2a DE al byte siguiente, que es el que toca
+C 0x2b2b el periodo, byte alto
+C 0x2b2e lo que suma al periodo, byte alto
+C 0x2b31 lo guarda donde apunta DE: lo que suma al periodo, byte alto
+C 0x2b32 DE al byte siguiente, para la proxima
+C 0x2b33 guarda DE: hace falta para otra cosa
+C 0x2b34 46: para sumarlo
+C 0x2b37 IX, 46 mas: a lo que sigue
+C 0x2b39 DE otra vez, como en 0x2B33
+C 0x2b3a A y banderas otra vez, como en 0x29F3
+C 0x2b3c HL al byte siguiente, para la proxima
+C 0x2b3e no: descuenta su nota y, si se acaba, lee la siguiente
+C 0x2b41 las cuentas del ruido
+C 0x2b49 espera del ruido
+C 0x2b4c espera del ruido: es cero?
+C 0x2b4d si: adelante, a 0x2B56: escalones del ruido que quedan
+C 0x2b4f espera del ruido - 1
+C 0x2b50 guarda espera del ruido
+C 0x2b54 adelante, a 0x2B77: que envolventes se repiten
+C 0x2b56 escalones del ruido que quedan
+C 0x2b59 escalones del ruido que quedan: es cero?
+C 0x2b5a si: adelante, a 0x2B72
+C 0x2b5c escalones del ruido que quedan - 1
+C 0x2b5d guarda escalones del ruido que quedan
+C 0x2b60 lo que suma su envolvente
+C 0x2b63 lo que suma cada escalon de ruido
+C 0x2b66 guarda lo que suma su envolvente
+C 0x2b69 cuadros por escalon de ruido
+C 0x2b6c guarda espera del ruido
+C 0x2b70 adelante, a 0x2B77: que envolventes se repiten
+C 0x2b72 IY al byte siguiente
+C 0x2b75 no: mueve el periodo del ruido
+C 0x2b78 A es cero?
+C 0x2b79 no: adelante, a 0x2B83: el ruido de base
+C 0x2b7b que envolventes se repiten
+C 0x2b7e bit 2 de que envolventes se repiten?
+C 0x2b80 carga las dos partes de la envolvente del ruido
+C 0x2b83 el ruido de base
+C 0x2b86 el ruido de base, a E
+C 0x2b87 lo que suma su envolvente
+C 0x2b8a lo que suma su envolvente + el ruido de base
+C 0x2b8b guarda el periodo del ruido
+C 0x2b8e los once primeros registros, de la copia al PSG
+C 0x2b91 A y banderas otra vez, como en 0x29E5
+C 0x2b92 fin de envolvente_del_ruido
+C 0x2b93 guarda IX: hace falta para otra cosa (cuadros por escalon de volumen)
+C 0x2b97 cuadros por escalon de volumen
+C 0x2b9a guarda espera del volumen
+C 0x2b9d cuantos escalones de volumen
+C 0x2ba0 guarda escalones de volumen que quedan
+C 0x2ba3 IX al byte siguiente
+C 0x2ba6 no: atras, a 0x2B97: cuadros por escalon de volumen
+C 0x2ba8 IX otra vez, como en 0x2B93
+C 0x2baa fin de arranca_el_volumen
+C 0x2bad guarda IX: hace falta para otra cosa (cuadros por escalon de tono)
+C 0x2baf cuadros por escalon de tono
+C 0x2bb2 guarda espera del tono
+C 0x2bb5 cuantos escalones de tono
+C 0x2bb8 guarda escalones de tono que quedan
+C 0x2bbb IX al byte siguiente
+C 0x2bbe no: atras, a 0x2BAF: cuadros por escalon de tono
+C 0x2bc0 IX otra vez, como en 0x2BAD
+C 0x2bc2 fin de arranca_el_tono
+C 0x2bc5 guarda IY: hace falta para otra cosa (las cuentas del ruido)
+C 0x2bc7 las cuentas del ruido
+C 0x2bcb cuadros por escalon de ruido
+C 0x2bce guarda espera del ruido
+C 0x2bd1 cuantos escalones de ruido
+C 0x2bd4 guarda escalones del ruido que quedan
+C 0x2bd7 IY al byte siguiente
+C 0x2bda no: atras, a 0x2BCB: cuadros por escalon de ruido
+C 0x2bdc IY otra vez, como en 0x2BC5
+C 0x2bde fin de arranca_el_ruido
+C 0x2bdf BC, uno mas
+C 0x2be1 guarda el volumen
+C 0x2be4 BC, uno mas
+C 0x2be5 una nota, o una orden si el byte pasa de 0x7F
+C 0x2be8 BC, uno mas
+C 0x2bea el tempo
+C 0x2bf0 HL = A por DE
+C 0x2bf3 guarda la duracion de las notas
+C 0x2bf6 guarda la duracion, byte alto
+C 0x2bf9 BC, uno mas
+C 0x2bfa una nota, o una orden si el byte pasa de 0x7F
+C 0x2bfd BC, uno mas
+C 0x2bff A: solo los bits de 9
+C 0x2c01 guarda si hay tono o ruido
+C 0x2c04 BC, uno mas
+C 0x2c05 una nota, o una orden si el byte pasa de 0x7F
+C 0x2c08 IX pasa a HL
+C 0x2c0a y ya esta en HL
+C 0x2c0b A a cero, y sin acarreo
+C 0x2c0c 46 vueltas
+C 0x2c0e lo guarda donde apunta HL
+C 0x2c0f HL al byte siguiente, para la proxima
+C 0x2c10 repite desde 0x2C0E, 46 vueltas: que voz es
+C 0x2c12 que voz es
+C 0x2c15 que voz lleva el ruido
+C 0x2c18 que voz es, comparado, bit a bit, con que voz lleva el ruido
+C 0x2c19 no: volumen y periodo de esta voz, a la copia de los registros
+C 0x2c1c las cuentas del ruido
+C 0x2c22 10 bytes
+C 0x2c25 lo guarda en las cuentas del ruido
+C 0x2c26 copia las cuentas del ruido
+C 0x2c28 DE al byte siguiente, que es el que toca
+C 0x2c29 lo guarda donde apunta DE
+C 0x2c2a volumen y periodo de esta voz, a la copia de los registros
+C 0x2c2d BC, uno mas
+C 0x2c2f guarda BC mientras llama a multiplica y divide
+C 0x2c33 HL = A por DE
+C 0x2c39 HL pasa a DE
+C 0x2c3a y ya esta en DE
+C 0x2c3b BC entre DE
+C 0x2c3f guarda el tempo
+C 0x2c42 BC otra vez, como en 0x2C2F
+C 0x2c43 BC, uno mas
+C 0x2c44 una nota, o una orden si el byte pasa de 0x7F
+C 0x2c47 BC, uno mas
+C 0x2c49 guarda A y banderas mientras llama a arranca_el_ruido
+C 0x2c4a A: solo los bits de 0x1F
+C 0x2c4c guarda el ruido de base
+C 0x2c4f carga las dos partes de la envolvente del ruido
+C 0x2c52 A y banderas otra vez: salta
+C 0x2c53 BC, uno mas
+C 0x2c54 sin acarreo
+C 0x2c55 salta: una nota, o una orden si el byte pasa de 0x7F
+C 0x2c58 enciende el canal y arranca las envolventes
+C 0x2c5b BC, uno mas
+C 0x2c5c guarda por donde va y pone la duracion
+C 0x2c5f el principio de la partitura
+C 0x2c62 el principio, byte alto
+C 0x2c65 guarda por donde va la partitura
+C 0x2c68 guarda por donde va, byte alto
+C 0x2c6b una nota, o una orden si el byte pasa de 0x7F
+C 0x2c6e BC, uno mas
+C 0x2c70 BC, uno mas
+C 0x2c74 guarda A y banderas mientras llama a multiplica
+C 0x2c76 guarda DE mientras llama a multiplica
+C 0x2c77 el tempo
+C 0x2c7d HL = A por DE
+C 0x2c80 DE otra vez, como en 0x2C76
+C 0x2c81 HL + DE
+C 0x2c82 HL pasa a DE, y al reves
+C 0x2c83 BC, uno mas
+C 0x2c84 A y banderas otra vez: la duracion de las notas
+C 0x2c86 no: atras, a 0x2C74: el tempo
+C 0x2c88 guarda la duracion de las notas
+C 0x2c8b guarda la duracion, byte alto
+C 0x2c8e una nota, o una orden si el byte pasa de 0x7F
+C 0x2c91 BC, uno mas
+C 0x2c94 que envolventes dan vueltas
+C 0x2c97 guarda que envolventes dan vueltas
+C 0x2c9a que envolventes se repiten
+C 0x2c9d que envolventes se repiten, junto con E
+C 0x2c9e guarda que envolventes se repiten
+C 0x2ca1 BC, uno mas
+C 0x2ca2 una nota, o una orden si el byte pasa de 0x7F
+C 0x2ca5 BC, uno mas
+C 0x2ca6 quita el bit 0: que envolventes dan vueltas
+C 0x2caa quita el bit 1: que envolventes dan vueltas
+C 0x2cb2 HL = A por DE
+C 0x2cb5 siete, de quince bytes
+C 0x2cb8 HL + siete, de quince bytes
+C 0x2cb9 guarda IX: hace falta para otra cosa (cuantos escalones de volumen)
+C 0x2cbd lee el byte que toca: cuantos escalones de volumen
+C 0x2cbe guarda cuantos escalones de volumen
+C 0x2cc1 HL al byte siguiente, para la proxima
+C 0x2cc2 IX al byte siguiente: espera del volumen, a cero
+C 0x2cc5 no: atras, a 0x2CBD: cuantos escalones de volumen
+C 0x2cc8 IX otra vez: espera del volumen, a cero
+C 0x2cca BC, uno mas
+C 0x2ccb espera del volumen, a cero
+C 0x2ccf espera del volumen, parte 2, a cero
+C 0x2cd3 espera del tono, a cero
+C 0x2cd7 espera del tono, parte 2, a cero
+C 0x2cdb espera del tono, parte 3, a cero
+C 0x2cdf lo que suma la envolvente al volumen, a cero
+C 0x2ce3 lo que suma la envolvente al periodo, a cero
+C 0x2ce7 lo que suma al periodo, byte alto, a cero
+C 0x2ceb una nota, o una orden si el byte pasa de 0x7F
+C 0x2cee BC, uno mas
+C 0x2cef que envolventes se repiten
+C 0x2cf2 quita el bit 2 de que envolventes se repiten
+C 0x2cf4 guarda que envolventes se repiten
+C 0x2cfb HL = A por DE
+C 0x2cfe cuatro, de seis bytes
+C 0x2d01 HL + cuatro, de seis bytes
+C 0x2d02 las cuentas del ruido
+C 0x2d06 espera del ruido, a cero
+C 0x2d0a espera del ruido, parte 2, a cero
+C 0x2d10 lee el byte que toca: cuantos escalones de ruido
+C 0x2d11 guarda cuantos escalones de ruido
+C 0x2d14 HL al byte siguiente, para la proxima
+C 0x2d15 IY al byte siguiente
+C 0x2d18 no: atras, a 0x2D10: cuantos escalones de ruido
+C 0x2d1a A a cero, para lo que suma su envolvente
+C 0x2d1b guarda lo que suma su envolvente
+C 0x2d1e BC, uno mas
+C 0x2d1f que voz es
+C 0x2d22 guarda que voz lleva el ruido
+C 0x2d25 una nota, o una orden si el byte pasa de 0x7F
+C 0x2d28 guarda DE: hace falta para otra cosa (que voz es)
+C 0x2d2d que voz es
+C 0x2d30 que voz es - 1
+C 0x2d31 ya esta en la voz que toca
+C 0x2d34 acarreo: mezcla_del_canal dice que no
+C 0x2d35 E: a la izquierda, con el acarreo
+C 0x2d37 D: x 2
+C 0x2d39 atras, a 0x2D30: ya esta en la voz que toca
+C 0x2d3b la mezcla de los canales
+C 0x2d3e la mezcla de los canales, junto con D
+C 0x2d3f la mezcla de los canales, solo lo comun con E
+C 0x2d40 guarda la mezcla de los canales
+C 0x2d43 DE otra vez, como en 0x2D28
+C 0x2d44 fin de mezcla_del_canal
+C 0x2d45 que voz es
+C 0x2d48 BC, uno mas
+C 0x2d49 x 2: que voz es
+C 0x2d4a que voz es + que voz es, a L
+C 0x2d4e BC, uno mas
+C 0x2d4f por donde seguir en cada voz
+C 0x2d52 HL + por donde seguir en cada voz
+C 0x2d53 guarda C en por donde seguir en cada voz
+C 0x2d54 HL al byte siguiente, que es el que toca
+C 0x2d55 guarda B en por donde seguir en cada voz
+C 0x2d56 donde empieza cada una de las once
+C 0x2d59 HL, la palabra A de la tabla HL
+C 0x2d5e una nota, o una orden si el byte pasa de 0x7F
+C 0x2d61 que voz es
+C 0x2d64 x 2: que voz es
+C 0x2d65 que voz es + que voz es, a L
+C 0x2d68 por donde seguir en cada voz
+C 0x2d6b HL + por donde seguir en cada voz
+C 0x2d6c C, byte bajo de la direccion leida
+C 0x2d6d HL al byte siguiente, que es el que toca
+C 0x2d6e B, byte alto de la direccion leida
+C 0x2d6f una nota, o una orden si el byte pasa de 0x7F
+C 0x2d72 BC, uno mas
+C 0x2d73 HL, donde se guarda
+C 0x2d77 BC, uno mas
+C 0x2d78 lo guarda donde apunta HL: HL, donde se guarda
+C 0x2d79 una nota, o una orden si el byte pasa de 0x7F
+C 0x2d7c que voz es
+C 0x2d7f que voz es, a L
+C 0x2d82 el transporte de cada voz
+C 0x2d85 HL + el transporte de cada voz
+C 0x2d86 fin de transporte_de_la_voz
+C 0x2d8a mira si A es cero
+C 0x2d8b sale de multiplica si es cero
+C 0x2d8c guarda BC: el bucle lo gasta
+C 0x2d8d 8 vueltas
+C 0x2d8f A: entre 2
+C 0x2d91 no: adelante, a 0x2D94
+C 0x2d93 HL + DE
+C 0x2d94 E: x 2
+C 0x2d96 D: a la izquierda, con el acarreo
+C 0x2d98 repite desde 0x2D8F, 8 vueltas
+C 0x2d9a BC otra vez, como en 0x2D8C
+C 0x2d9b fin de multiplica
+C 0x2d9c guarda A y banderas: el bucle lo gasta
+C 0x2da1 16 vueltas
+C 0x2da3 C: a la izquierda, con el acarreo
+C 0x2da5 A: a la izquierda, con el acarreo
+C 0x2da6 HL + HL
+C 0x2da8 HL - DE
+C 0x2daa no: adelante, a 0x2DAD
+C 0x2dac HL + DE
+C 0x2dad el acarreo, del reves: ahora avisa de lo contrario
+C 0x2dae repite desde 0x2DA3, 16 vueltas
+C 0x2db0 C: a la izquierda, con el acarreo
+C 0x2db2 A: a la izquierda, con el acarreo
+C 0x2db4 A y banderas otra vez, como en 0x2D9C
+C 0x2db5 fin de divide
+C 0x2db6 guarda A y banderas: hace falta para otra cosa (dos bytes por palabra)
+C 0x2db7 dos bytes por palabra
+C 0x2dba no: adelante, a 0x2DBD
+C 0x2dbd lee el byte que toca
+C 0x2dbe HL al byte siguiente, que es el que toca
+C 0x2dc1 A y banderas otra vez, como en 0x2DB6
+C 0x2dc2 fin de elemento_de_la_tabla
+C 0x2dc3 la copia de los registros del PSG
+C 0x2dca guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0x2dcb C, de la copia de los registros del PSG
+C 0x2dcc elige el registro del PSG
+C 0x2dce la copia de los registros del PSG, a A
+C 0x2dcf su valor
+C 0x2dd1 A y banderas otra vez, como en 0x2DCA
+C 0x2dd3 HL al byte siguiente de la copia de los registros del PSG
+C 0x2dd5 no: atras, a 0x2DCA: elige el registro del PSG
+C 0x2dd7 fin de manda_al_psg
+C 0x354a A a cero, para borra la ficha de la voz A y le apunta
+C 0x354b borra la ficha de la voz A y le apunta la partitura DE
+C 0x3553 borra la ficha de la voz A y le apunta la partitura DE
+C 0x355b borra la ficha de la voz A y le apunta la partitura DE
+C 0x355e vuelven las interrupciones, y con ellas la musica
+C 0x355f fin de calla_las_voces_sin_uso
+C 0x3560 sin interrupciones mientras: -
+C 0x3561 -
+C 0x3564 A a cero, para el mando leido
+C 0x3565 guarda el mando leido
+C 0x356a lo mismo sin tocar el tercio de abajo
+C 0x356d dieciseis y la salida
+C 0x3571 guarda los recuadros que hay en pantalla
+C 0x3575 las opciones de la tabla IY
+C 0x3578 sprites de 16 por 16
+C 0x357b la rutina: puntero, recuadros, letrero y musica
+C 0x357e HL, la rutina que ira en 0x38
+C 0x3581 el mando leido
+C 0x3584 bit 4 del mando leido?
+C 0x3586 no: atras, a 0x3581: el mando leido
+C 0x3588 el recuadro elegido
+C 0x358b es 0xFF? (el recuadro elegido)
+C 0x358d si: atras, a 0x3581: el mando leido
+C 0x358f el recuadro elegido: 0x10?
+C 0x3591 sale de elige_un_nombre si es igual
+C 0x3592 trece letras, encima del viejo
+C 0x3595 dieciseis equipos y la salida
+C 0x3597 sin interrupciones mientras: cuantas letras lleva
+C 0x3599 guarda A en el otro juego: cuantas letras lleva
+C 0x359a A a cero, para cuantas letras lleva
+C 0x359b guarda cuantas letras lleva
+C 0x35a0 lo mismo sin tocar el tercio de abajo
+C 0x35a3 recupera el A guardado
+C 0x35a4 x 2: lo mismo sin tocar el tercio de abajo
+C 0x35a6 D a cero: solo cuenta E
+C 0x35a8 donde esta cada uno de los dieciseis, y la salida
+C 0x35ab donde esta cada uno de los dieciseis + DE
+C 0x35ac HL = lo que hay en HL
+C 0x35af HL al byte siguiente, para la proxima
+C 0x35b0 guarda HL, que saldra en DE
+C 0x35b4 guarda por que letra va el nombre
+C 0x35bb HL al byte siguiente, para la proxima
+C 0x35bc repite desde 0x35BA, B vueltas
+C 0x35c4 color, letras y cero
+C 0x35c7 -
+C 0x35ca -
+C 0x35cd fila, bit y letra, treinta y siete
+C 0x35d0 37 vueltas
+C 0x35d2 lee fila, bit y letra, treinta y siete
+C 0x35d3 que fila del teclado
+C 0x35d5 HL al byte siguiente de fila, bit y letra, treinta y siete
+C 0x35d6 la fila del teclado
+C 0x35d8 A, solo lo comun con fila, bit y letra, treinta y siete
+C 0x35d9 HL al byte siguiente de fila, bit y letra, treinta y siete
+C 0x35da si: adelante, a 0x35EB: por que letra va el nombre
+C 0x35dc HL al byte siguiente de fila, bit y letra, treinta y siete
+C 0x35dd repite desde 0x35D2, 37 vueltas: que fila del teclado
+C 0x35e1 que fila del teclado
+C 0x35e3 la fila del teclado
+C 0x35e5 A: solo los bits de 0x80
+C 0x35e7 si: adelante, a 0x3600
+C 0x35e9 atras, a 0x35C7: -
+C 0x35eb lee fila, bit y letra, treinta y siete
+C 0x35ef lo guarda donde apunta HL
+C 0x35f0 HL al byte siguiente, para la proxima
+C 0x35f1 guarda por que letra va el nombre
+C 0x35f4 el numero se escribe aqui desde 0x359B y 0x35FB
+C 0x35f6 el numero se escribe aqui desde 0x359B y 0x35FB: 0x0C?
+C 0x35f8 si: adelante, a 0x3600
+C 0x35fa el numero se escribe aqui desde 0x359B y 0x35FB + 1
+C 0x35fb guarda cuantas letras lleva
+C 0x35fe atras, a 0x35BE: color, letras y cero
+C 0x3600 DE, con lo que habia en HL
+C 0x3604 12 bytes
+C 0x3607 copia BC bytes de HL a DE
+C 0x3609 fin de escribe_el_nombre_nuevo
+C 0x37f8 ocho
+C 0x37fb los 16 KB
+C 0x37fe del 0 al 255, tres veces
+C 0x3803 adelante, a 0x382E: HL, la direccion de la VRAM
+C 0x3806 el registro 1
+C 0x380b del 7 al 0
+C 0x3813 A, con los bits de 0x80 puestos
+C 0x3817 A: solo los bits de 0x7F
+C 0x3819 no: atras, a 0x3810
+C 0x381b fin de manda_los_registros
+C 0x382a 0 vueltas
+C 0x382c adelante, a 0x3834: HL, la direccion de la VRAM
+C 0x3834 HL, la direccion de la VRAM
+C 0x383b DE, una vuelta menos
+C 0x383c queda algo en DE?
+C 0x383d cero si los dos bytes de DE lo son
+C 0x383e no: atras, a 0x3839
+C 0x3840 fin de borra_los_puntos
+C 0x3844 HL, la direccion de la VRAM
+C 0x3849 3 vueltas
+C 0x384b A a cero, y sin acarreo
+C 0x384e A + 8
+C 0x3850 no: atras, a 0x384C
+C 0x3853 8?
+C 0x3855 no: atras, a 0x384C
+C 0x3857 repite desde 0x384B, 3 vueltas
+C 0x3859 fin de llena_los_nombres
+C 0x3864 fin de enciende_la_pantalla
+C 0x3866 al VDP
+C 0x3869 solo 14 bits de direccion
+C 0x386b bit 6: es para escribir
+C 0x386d al VDP
+C 0x386f tiempo muerto: el VDP no va mas deprisa
+C 0x3870 tiempo muerto: el VDP no va mas deprisa
+C 0x3871 fin de apunta_para_escribir
+C 0x3872 la direccion de la VRAM, byte bajo
+C 0x3873 al VDP
+C 0x3875 la direccion de la VRAM, byte alto
+C 0x3876 solo 14 bits de direccion
+C 0x3878 bit 6: es para escribir
+C 0x387a al VDP
+C 0x387c tiempo muerto: el VDP no va mas deprisa
+C 0x387d tiempo muerto: el VDP no va mas deprisa
+C 0x387e fin de apunta_para_escribir_de
+C 0x387f mira las nueve primeras filas
+C 0x3882 si: -
+C 0x3884 fin de espera_una_tecla
+C 0x3885 mira las nueve primeras filas
+C 0x3888 no: -
+C 0x388a fin de espera_que_suelten
+C 0x388e que fila del teclado
+C 0x3890 la fila del teclado
+C 0x3892 es 0xFF? (la fila del teclado)
+C 0x3894 sale de hay_alguna_tecla si no es igual (la fila del teclado)
+C 0x3899 sale de hay_alguna_tecla si es igual
+C 0x389a atras, a 0x388D: que fila del teclado
+L 0x1786 pantalla_de_un_color_1
+L 0x179d pantalla_de_un_color_2
+L 0x17b2 dos_tercios_de_un_color_1
+L 0x17c7 dos_tercios_de_un_color_2
+L 0x17e6 lee_cinco_teclas_1
+L 0x17f3 lee_cinco_teclas_2
+L 0x186c interrupcion_del_menu_1
+L 0x18ed mira_los_recuadros_1
+L 0x1917 mira_un_recuadro_1
+L 0x191a mira_un_recuadro_2
+L 0x1934 mismo_renglon_1
+L 0x1937 mismo_renglon_2
+L 0x195e mira_la_columna_1
+L 0x1969 mira_la_columna_2
+L 0x1971 mira_la_columna_3
+L 0x198e da_la_vuelta_a_los_colores_1
+L 0x1991 da_la_vuelta_a_los_colores_2
+L 0x19ed mueve_el_puntero_1
+L 0x1a51 escribe_topo_en_grande_1
+L 0x1a64 una_letra_en_grande_1
+L 0x1a68 una_letra_en_grande_2
+L 0x1a78 una_letra_en_grande_3
+L 0x1a8b una_letra_en_grande_4
+L 0x1a95 una_letra_en_grande_5
+L 0x1f3e vuelta_del_menu_1
+L 0x1fad pasa_los_mandos_1
+L 0x1fe8 un_jugador_1
+L 0x1fee un_jugador_2
+L 0x2002 un_jugador_3
+L 0x2027 redefine_las_teclas_1
+L 0x2032 redefine_las_teclas_2
+L 0x206f redefine_una_tecla_1
+L 0x20ae redefine_una_tecla_2
+L 0x21de elige_mandos_de_los_dos_1
+L 0x21f9 elige_mandos_de_los_dos_2
+L 0x2204 elige_mandos_de_los_dos_3
+L 0x2232 elige_mandos_de_los_dos_4
+L 0x224c elige_mandos_de_los_dos_5
+L 0x2258 elige_mandos_de_los_dos_6
+L 0x2290 ensenia_el_puntero_1
+L 0x22a1 ensenia_el_puntero_2
+L 0x22b7 escribe_los_recuadros_1
+L 0x2308 escribe_un_texto_1
+L 0x231d escribe_una_letra_1
+L 0x2335 escribe_una_letra_2
+L 0x244d mueve_el_letrero_1
+L 0x2450 mueve_el_letrero_2
+L 0x24d9 mueve_el_letrero_3
+L 0x24df mueve_el_letrero_4
+L 0x24e8 mueve_el_letrero_5
+L 0x29d6 prepara_la_voz_1
+L 0x2a80 paso_de_volumen_1
+L 0x2a9c paso_de_volumen_2
+L 0x2aa1 paso_de_volumen_3
+L 0x2aac paso_de_volumen_4
+L 0x2ac1 paso_de_tono_1
+L 0x2aeb paso_de_tono_2
+L 0x2afe paso_de_tono_3
+L 0x2b07 paso_de_tono_4
+L 0x2b0c paso_de_tono_5
+L 0x2b56 envolvente_del_ruido_1
+L 0x2b72 envolvente_del_ruido_2
+L 0x2b77 envolvente_del_ruido_3
+L 0x2b83 envolvente_del_ruido_4
+L 0x2b97 arranca_el_volumen_1
+L 0x2baf arranca_el_tono_1
+L 0x2bcb arranca_el_ruido_1
+L 0x2c0e orden_fin_1
+L 0x2c74 orden_ligadura_1
+L 0x2cbd orden_instrumento_1
+L 0x2d10 orden_instrumento_de_ruido_1
+L 0x2d30 mezcla_del_canal_1
+L 0x2d3b mezcla_del_canal_2
+L 0x2d8f multiplica_1
+L 0x2d94 multiplica_2
+L 0x2da3 divide_1
+L 0x2dad divide_2
+L 0x2dbd elemento_de_la_tabla_1
+L 0x2dca manda_al_psg_1
+L 0x3581 elige_un_nombre_1
+L 0x35ba escribe_el_nombre_nuevo_1
+L 0x35be escribe_el_nombre_nuevo_2
+L 0x35c7 escribe_el_nombre_nuevo_3
+L 0x35d2 escribe_el_nombre_nuevo_4
+L 0x35eb escribe_el_nombre_nuevo_5
+L 0x3600 escribe_el_nombre_nuevo_6
+L 0x3810 manda_los_registros_1
+L 0x382e borra_los_puntos_1
+L 0x3834 borra_los_puntos_2
+L 0x3839 borra_los_puntos_3
+L 0x384b llena_los_nombres_1
+L 0x384c llena_los_nombres_2
+L 0x388d hay_alguna_tecla_1

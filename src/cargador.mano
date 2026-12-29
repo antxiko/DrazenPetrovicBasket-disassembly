@@ -1,0 +1,9 @@
+# Drazen Petrovic Basket, cargador: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0xDF6C carga_los_siete_bloques La presentacion, la pantalla, el menu y el partido en cuatro trozos
+L 0xDFE5 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX; si falla, se para para siempre
+L 0xE0AE ram_en_la_pagina_0 La que encontro ranuras.asm
+L 0xE0B3 ram_en_la_pagina_1 La que encontro ranuras.asm
+L 0xE0B8 ram_en_la_pagina_2 La que encontro ranuras.asm
+L 0xE0CD cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+D 0xE09F 0xE0AE suelto_E09F Las otras tres entradas de lo que sigue, para las ranuras de antes
+D 0xE0E5 0xE0E7 suelto_E0E5 Dos bytes que nadie usa

@@ -1,0 +1,108 @@
+# Generado por tools/anota.py a partir de src/pantalla.mano. No se edita.
+L 0x8080 ensenia_la_pantalla Los puntos, y los colores del Spectrum pasados a los del MSX
+D 0x8000 0x8080 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x8129 0x8131 valores_del_vdp Del 7 al 0
+D 0x818C 0x998C puntos_de_la_pantalla Por columnas de 32 y lineas de 192
+D 0x998C 0x9C8C colores_de_la_pantalla 768, como los del Spectrum
+C 0x8080 sin interrupciones mientras: por columnas de 32 y lineas de 192
+C 0x8081 adelante, a 0x8105
+C 0x8087 por columnas de 32 y lineas de 192
+C 0x808d adelante, a 0x8091
+C 0x8090 fin de ensenia_la_pantalla
+C 0x8091 guarda DE: el bucle lo gasta
+C 0x8093 lo escribe dentro de la instruccion de 0x80C5
+C 0x8097 lo escribe dentro de la instruccion de 0x80A3
+C 0x809a lo escribe dentro de la instruccion de 0x80C8
+C 0x809e la altura, por dos
+C 0x809f por cuatro
+C 0x80a0 ocho rayas por linea de texto
+C 0x80a2 guarda DE: hace falta para otra cosa (a la VRAM)
+C 0x80a3 el numero se escribe aqui desde 0x8097
+C 0x80a5 adelante, a 0x817F: al VDP
+C 0x80a8 lee el byte que toca: a la VRAM
+C 0x80a9 a la VRAM
+C 0x80ab HL al byte siguiente, para la proxima
+C 0x80b5 no: atras, a 0x80A5: a la VRAM
+C 0x80b7 DE otra vez, como en 0x80A2
+C 0x80b8 adelante, a 0x80F7
+C 0x80bb repite desde 0x80A2, B vueltas: a la VRAM
+C 0x80bd DE otra vez, como en 0x8091
+C 0x80be guarda HL: hace falta para otra cosa
+C 0x80c3 HL pasa a DE, y al reves
+C 0x80c4 HL otra vez, como en 0x80BE
+C 0x80c5 el numero se escribe aqui desde 0x8093
+C 0x80c7 guarda DE: hace falta para otra cosa
+C 0x80c8 el numero se escribe aqui desde 0x809A
+C 0x80ca adelante, a 0x817F: al VDP
+C 0x80cd guarda BC: hace falta para otra cosa
+C 0x80ce lee el byte que toca
+C 0x80cf HL al byte siguiente, para la proxima
+C 0x80d0 guarda HL: hace falta para otra cosa (a la VRAM)
+C 0x80d4 lee el byte que toca
+C 0x80d7 a la VRAM
+C 0x80dc no: atras, a 0x80D7: a la VRAM
+C 0x80de HL otra vez, como en 0x80D0
+C 0x80df BC otra vez, como en 0x80CD
+C 0x80e9 no: atras, a 0x80CA
+C 0x80eb DE otra vez, como en 0x80C7
+C 0x80ee adelante, a 0x80F7
+C 0x80f2 no: atras, a 0x80EE
+C 0x80f4 repite desde 0x80C7, 24 vueltas
+C 0x80f6 fin de ensenia_la_pantalla
+C 0x80fb sale de ensenia_la_pantalla si no es cero
+C 0x8104 fin de ensenia_la_pantalla
+C 0x8105 adelante, a 0x8116: del 7 al 0
+C 0x8108 adelante, a 0x8131: 0 vueltas
+C 0x810b adelante, a 0x814E: 3 vueltas
+C 0x8110 adelante, a 0x813B
+C 0x8113 adelante, a 0x8167
+C 0x8118 del 7 al 0
+C 0x8126 no: atras, a 0x811D
+C 0x8128 fin de ensenia_la_pantalla
+C 0x8137 0 vueltas
+C 0x8139 adelante, a 0x8141
+C 0x8141 adelante, a 0x8172: al VDP
+C 0x8148 DE, una vuelta menos
+C 0x8149 queda algo en DE?
+C 0x814a cero si los dos bytes de DE lo son
+C 0x814b no: atras, a 0x8146
+C 0x814d fin de ensenia_la_pantalla
+C 0x8151 adelante, a 0x8172: al VDP
+C 0x8156 3 vueltas
+C 0x8158 A a cero, y sin acarreo
+C 0x815d no: atras, a 0x8159
+C 0x8162 no: atras, a 0x8159
+C 0x8164 repite desde 0x8158, 3 vueltas
+C 0x8166 fin de ensenia_la_pantalla
+C 0x8171 fin de ensenia_la_pantalla
+C 0x8173 al VDP
+C 0x817a al VDP
+C 0x817c tiempo muerto: el VDP no va mas deprisa
+C 0x817d tiempo muerto: el VDP no va mas deprisa
+C 0x817e fin de ensenia_la_pantalla
+C 0x8180 al VDP
+C 0x8187 al VDP
+C 0x8189 tiempo muerto: el VDP no va mas deprisa
+C 0x818a tiempo muerto: el VDP no va mas deprisa
+C 0x818b fin de ensenia_la_pantalla
+L 0x8091 ensenia_la_pantalla_1
+L 0x80a2 ensenia_la_pantalla_2
+L 0x80a5 ensenia_la_pantalla_3
+L 0x80c7 ensenia_la_pantalla_4
+L 0x80ca ensenia_la_pantalla_5
+L 0x80d7 ensenia_la_pantalla_6
+L 0x80ee ensenia_la_pantalla_7
+L 0x80f7 ensenia_la_pantalla_8
+L 0x8105 ensenia_la_pantalla_9
+L 0x8116 ensenia_la_pantalla_10
+L 0x811d ensenia_la_pantalla_11
+L 0x8131 ensenia_la_pantalla_12
+L 0x813b ensenia_la_pantalla_13
+L 0x8141 ensenia_la_pantalla_14
+L 0x8146 ensenia_la_pantalla_15
+L 0x814e ensenia_la_pantalla_16
+L 0x8158 ensenia_la_pantalla_17
+L 0x8159 ensenia_la_pantalla_18
+L 0x8167 ensenia_la_pantalla_19
+L 0x8172 ensenia_la_pantalla_20
+L 0x817f ensenia_la_pantalla_21

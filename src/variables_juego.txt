@@ -1,0 +1,124 @@
+41a3 si juegan dos
+41a4 el mando del equipo 2
+41a5 el mando del equipo 1
+9425 la columna del tiro
+9426 la fila del tiro
+9427 la columna del aro
+9428 la fila del aro
+9502 los cuadros que lleva el pase
+956f si el balon esta junto al aro
+9e07 si ya hay algun rival cerca
+9e08 el rival mas cercano
+9e0a a cuantas filas esta
+9e0b a cuantas columnas esta
+a0c6 la fila donde se machaca
+a0c7 la columna donde se machaca
+a0c8 si alguien esta machacando
+a2c2 el suceso guardado
+a2c3 los tiros libres que quedan
+a51f el cartel que se ve
+a520 los cuadros que le quedan al cartel
+a55d la fila del saque
+a8dd la rutina guardada del equipo 1
+a8df la rutina guardada del equipo 2
+a9ad la fila del saque de banda
+aaf8 si ya estan todos quietos
+b117 que voz es
+b118 el tempo
+b119 la copia de los registros del PSG
+b11f el periodo del ruido
+b120 la mezcla de los canales
+b121 la copia de los volumenes
+b124 las fichas de las voces
+b1ae las cuentas del ruido
+b1b8 que envolventes se repiten
+b1b9 el ruido de base
+b1ba lo que suma su envolvente
+b1bb que voz lleva el ruido
+b1bc por donde seguir en cada voz
+b1c2 el transporte de cada voz
+b3a7 las filas al mas cercano
+b3a8 las columnas al mas cercano
+b3a9 el mas cercano
+b4ac si saca el equipo 1
+b4ad si saca el equipo 2
+b5d4 si el juego esta parado
+b822 si ha chocado
+bbf1 el parpadeo
+bbf2 la cuenta del parpadeo
+bc47 el ultimo rumbo de los del equipo 1
+bc4c el ultimo rumbo de los del equipo 2
+be1f el balon
+be21 la fila del balon
+be22 la columna del balon
+be23 si el balon esta suelto
+be25 lo que falta para el rebote
+be2c las marcas del balon
+c7f0 el equipo elegido
+c7f1 la fila de la camara
+c7f2 la columna de la camara
+c7f3 el cuarto de casilla de la camara, a lo alto
+c7f4 el cuarto de casilla de la camara, a lo ancho
+c7f5 el dibujo de la red de abajo
+c7f6 el dibujo de la red de arriba
+c7f7 si se ha pintado el aro de abajo
+c7f8 si se ha pintado el aro de arriba
+c7f9 si se ensenian las faltas
+c7fa los cuadros que se ensenian las faltas
+c7fb si la ventana esta lista para subir
+c7fc la pila, que se usa para leer dibujos
+c7fe se borra y no se usa
+c801 donde se pinta en el bufer
+c803 donde va el color en el bufer
+c805 el color del texto
+c80c hacia donde va la camara
+c80e las faltas del equipo 1
+c80f las faltas del equipo 2
+c810 los puntos del equipo 1
+c811 los puntos del equipo 1, las dos ultimas cifras
+c812 los puntos del equipo 2
+c813 los puntos del equipo 2, las dos ultimas cifras
+c814 si el reloj esta parado
+c815 la cuenta del segundero
+c816 los segundos que faltan, sin decimal
+c817 los minutos
+c818 los segundos
+c819 si no corre la posesion del equipo 1
+c81a la cuenta de la posesion del equipo 1
+c81b la posesion del equipo 1
+c81c si no corre la posesion del equipo 2
+c81d la cuenta de la posesion del equipo 2
+c81e la posesion del equipo 2
+c820 el mando del equipo 1
+c822 el mando del equipo 2
+c825 el suceso pedido
+c826 el suceso que se atiende
+c827 si la camara va sola
+c828 a que fila va la camara
+c829 a que columna va la camara
+c82a que tiempo se juega
+c82c las personales que se ensenian
+c82e que equipo lleva el balon
+c835 la ronda
+c836 lo que se desvia del aro
+c837 a cuantas filas se tiro
+c838 el puesto del que tira
+c8a3 si el equipo 1 ya ha pasado de campo
+c8a4 si el equipo 2 ya ha pasado de campo
+c9d7 lo que lleva pulsado el equipo 1
+c9d8 lo que lleva pulsado el equipo 2
+ca9d los tiempos muertos del equipo 1
+ca9e los tiempos muertos del equipo 2
+ca9f cuantas opciones ha elegido
+caff quien ha pedido el tiempo muerto
+cb2c si el equipo 1 defiende en zona
+cb2f si el equipo 1 ataca presionando
+cb30 si el equipo 2 defiende en zona
+cb33 si el equipo 2 ataca presionando
+cb77 la opcion pulsada
+cbbe cuanto llevan parados
+cf86 los jugadores del equipo 1
+d085 los jugadores del equipo 2
+cf9e las marcas del primer jugador
+cfb6 los tiros del primer jugador
+e900 el bufer de la ventana

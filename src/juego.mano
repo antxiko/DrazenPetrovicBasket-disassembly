@@ -1,0 +1,472 @@
+# Drazen Petrovic Basket, juego: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x41E7 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x4206 sonido_apagado Un RET: el partido es mudo
+L 0x4207 toca_los_sonidos El reproductor entero, al que ya no se llega
+L 0x4214 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x4233 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x4242 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x4255 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x426D deja_la_partitura Guarda por donde va y pone la duracion
+L 0x427F sigue_la_nota Un cuadro menos de esta nota
+L 0x4294 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x42D5 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x4338 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x436A envolvente_del_ruido Mueve el periodo del ruido
+L 0x897C mira_quien_se_cruza Cada jugador que esta esquivando con los del otro equipo
+L 0x89DC se_esquivan_de_frente Si van en sentidos contrarios, uno espera
+L 0x8A61 espera_parado Los cuadros que diga su ficha, y sigue con lo que hacia
+L 0x8A80 defiende_a_otro Segun la tabla de quien cubre a quien
+L 0x8AB8 ventana_del_tiempo_muerto De un color, y con su marco
+L 0x8B22 textos_del_tiempo_muerto Defensa y ataque, cuatro opciones
+L 0x8BB7 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x8BC8 manda_los_registros Ocho; le falta el ret y sigue por la tabla
+L 0x8BE3 borra_los_puntos Los 16 KB
+L 0x8C00 llena_los_nombres Del 0 al 255, tres veces
+L 0x8C19 enciende_la_pantalla El registro 1
+L 0x8C24 apunta_para_escribir HL, la direccion de la VRAM
+L 0x8C37 apunta_para_escribir_de DE, la direccion de la VRAM
+L 0x8C4A espera_una_tecla -
+L 0x8C50 espera_que_suelten -
+L 0x8C56 hay_alguna_tecla Mira las nueve primeras filas
+L 0x8E77 mira_si_se_acaba_el_tiempo Tras la primera parte, la segunda; tras la segunda, las estadisticas
+L 0x8EA3 acaba_el_partido Estadisticas y si quieres otra: S o N
+L 0x8EDA siguiente_partido Si ganas pasas de ronda; si pierdes, a octavos
+L 0x8F39 ensenia_las_estadisticas Puntos y personales de cada equipo
+L 0x8F77 escribe_varios_textos Parejas de sitio y texto
+L 0x900B tiros_de_diez_en_diez Pasado el diez, vuelve a contar desde uno
+L 0x901F le_toca_meterla Cero si aun esta dentro de su cupo; 0xFF, si ya ha tirado de mas
+L 0x9054 si_choca_esquiva Vuelve a donde estaba y empieza a rodear
+L 0x90BF por_donde_rodea Una de cuatro listas de pasos
+L 0x910B rodeando Sigue la lista de pasos
+L 0x915C por_donde_va_la_camara Con el balon o con quien lo lleva
+L 0x9199 rumbo_contrario -
+L 0x91B5 tira_o_pasa Al soltar el boton: si se pulso poco, pase; si no, tiro
+L 0x9217 tiro Suma uno a sus tiros y manda el balon a la canasta
+L 0x9293 pase Hacia donde mira
+L 0x92F3 pon_el_balon_delante Un paso en el rumbo del pase
+L 0x9353 desde_que_campo_tira Marca si tira desde su propio campo
+L 0x9383 calcula_el_vuelo Segun lo lejos que este el aro
+L 0x93A6 balon_volando_a_la_canasta Cada cuadro, su altura
+L 0x93C4 balon_que_rebota Tras fallar
+L 0x93ED balon_que_bota Lista de alturas
+L 0x9419 marcador_de_quien HL, los puntos del que ataca
+L 0x944B rutina_del_pase Segun el rumbo
+L 0x9495 pase_en_el_aire Nueve cuadros
+L 0x94C2 pase_que_cae Lista de alturas
+L 0x94D8 balon_suelto_botando -
+L 0x9517 zona_del_tiro Dos bits por casilla del campo
+L 0x9555 mira_si_esta_en_el_aro Para pintar la canasta antes o despues
+L 0x9570 suma_puntos B, al marcador HL
+L 0x957C llega_a_un_aro Mira si entra
+L 0x95BB falla Sale rebotado
+L 0x95DE decide_si_entra La distancia maxima de su puesto, mas o menos un poco al azar
+L 0x962C entra Balon a la red, y puntos: uno de personal, dos o tres
+L 0x9675 cuantos_puntos Tres si la zona lo dice, y no desde su campo
+L 0x969A llega_al_otro_aro Lo mismo
+L 0x96C5 posesion_a_treinta -
+L 0x96D4 salto_inicial -
+L 0x970D en_el_centro Los dos que saltan al empezar
+L 0x9739 pivot_defiende El base del equipo 1: sigue a quien lleva el balon
+L 0x9764 persigue_al_del_balon -
+L 0x97CB va_a_taponar -
+L 0x9850 salta_a_taponar -
+L 0x9888 rumbo_y_distancia_al_aro C, el rumbo; D y E, lo que falta
+L 0x98E2 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x98FA arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x9912 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x992E orden_volumen El byte que sigue es el volumen
+L 0x9937 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x994C orden_mezcla Tono, ruido o los dos
+L 0x9957 orden_fin Calla la voz
+L 0x997C orden_tempo Saca el tempo de una division
+L 0x9996 orden_ruido Fija el periodo del ruido
+L 0x99AA orden_silencio Espera sin tocar
+L 0x99AE orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x99BD orden_ligadura Suma varias duraciones
+L 0x99E0 orden_dan_vueltas Marca que envolventes se repiten
+L 0x99F4 salta_a_hl La rutina de cada jugador
+L 0x9A07 donde_empieza_la_ventana IX, la casilla de arriba a la izquierda
+L 0x9A1E dibujo_de_la_red -
+L 0x9A27 sitio_en_el_bufer HL, segun B y C
+L 0x9A3F engancha_la_interrupcion HL, la rutina que ira en 0x38
+L 0x9A4A interrupcion_del_partido Relojes, marcadores, volcar la ventana y sonidos
+L 0x9ACC sube_la_ventana Del bufer a la VRAM, 160 por 160 puntos
+L 0x9B26 sube_un_tercio -
+L 0x9B4A pinta_la_cancha Casillas de 32 por 32
+L 0x9BD0 dibujo_de_la_casilla 144 bytes cada una
+L 0x9BE2 una_casilla Derecha o del reves
+L 0x9C6C lee_la_palabra HL = lo que hay en HL
+L 0x9C71 lee_el_teclado Las cinco teclas de la tabla IY
+L 0x9CA7 dibujo_de_la_letra HL, sus ocho bytes, desde el 0
+L 0x9CD3 alero_defiende Cubre al suyo; los otros tres hacen lo mismo
+L 0x9D76 defensor_2 -
+L 0x9D88 defensor_3 -
+L 0x9D9A defensor_4 -
+L 0x9DAC rival_mas_cercano IY, y a que distancia
+L 0x9E0C rumbo_a_su_sitio C, hacia donde tiene que ir
+L 0x9E2D sitio_en_defensa Segun el puesto y la parte
+L 0x9E51 pone_a_atacar A todo un equipo, menos al que mandas
+L 0x9EC5 lejos_de_su_sitio B y C, y HL lo que se le permite
+L 0x9EFC al_azar Con el registro R
+L 0x9F0C pone_a_defender A todo un equipo, menos al que mandas
+L 0x9F95 mira_si_machaca Solo P1 y P2, pegados al aro y con el boton bien pulsado
+L 0xA04F machacando Dibujo a dibujo, y dos puntos
+L 0xA0DB pinta_al_que_machaca Por encima del aro
+L 0xA106 camara_hacia Rumbo de la camara
+L 0xA157 mira_las_faltas_y_robos El que lleva el balon con todos los contrarios
+L 0xA1AC se_tocan Al que corre arriba o abajo: por delante, robo; por detras, personal. Si no, una de cada cuatro
+L 0xA1EA intenta_robar Una de cada cuatro
+L 0xA20D cambia_el_balon_de_manos -
+L 0xA232 falta_personal Suma una; a las cinco, fuera; desde nueve del equipo, tiros libres
+L 0xA2C4 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0xA30D orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0xA347 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0xA364 orden_frase Salta a una frase y guarda por donde iba
+L 0xA380 orden_fin_de_frase Vuelve a donde estaba
+L 0xA391 escribe_la_ronda Octavos, cuartos, semifinales o final
+L 0xA3F8 escribe_los_puestos El de quien mandas, a cada lado
+L 0xA403 busca_al_que_mandas -
+L 0xA459 corre_a_por_el_balon Si esta suelto
+L 0xA4FE ensenia_un_cartel Lo que dure
+L 0xA521 escribe_en_el_bufer -
+L 0xA541 una_letra_en_el_bufer Del reves: negro sobre blanco
+L 0xA55E coloca_para_el_saque A los cinco
+L 0xA5AA va_a_colocarse -
+L 0xA5FF tiros_libres_del_equipo_1 -
+L 0xA672 tiros_libres_del_equipo_2 -
+L 0xA6C7 coloca_al_que_tira -
+L 0xA738 coloca_al_que_rebotea -
+L 0xA774 va_al_tiro_libre -
+L 0xA7A6 espera_el_rebote -
+L 0xA7BC va_a_tirar_el_libre -
+L 0xA7FE prepara_el_libre -
+L 0xA830 va_a_tirar_el_tuyo -
+L 0xA851 espera_que_tires El boton
+L 0xA8A0 vuelve_a_lo_suyo -
+L 0xA8C0 cuando_suelten_el_balon -
+L 0xA8FF campo_en_pequenio El trozo del dibujo de abajo por donde va la camara
+L 0xA9AF va_a_sacar_de_banda -
+L 0xA9D0 va_a_sacar_por_abajo -
+L 0xAA02 rumbo_a_un_sitio E, para llegar a B, C
+L 0xAA1F va_a_sacar_por_arriba -
+L 0xAA5D saca Cuando todos estan quietos, a quien este mas libre
+L 0xAAF9 pausa Con la G, hasta otra tecla
+L 0xAB17 pinta_de_24 Con mascara
+L 0xAB46 pinta_de_24_del_reves -
+L 0xAB8F pinta_de_24_de_abajo_arriba -
+L 0xABC1 pinta_de_16 El balon
+L 0xABE6 dibujo_del_jugador 144 bytes cada uno, y otro juego para el equipo 1 equipo
+L 0xAC01 dibujo_del_balon El pequenio o el grande, segun lo alto que vaya
+L 0xAC1A balon_en_la_red Y saca el otro
+L 0xAC82 mueve_el_balon Su rutina y su rumbo
+L 0xACBF los_que_entran_en_la_ventana -
+L 0xACFF pon_en_la_ventana -
+L 0xAD24 elige_la_animacion Parado o corriendo, con balon o sin el
+L 0xAEBF alguien_coge_el_balon El primero que llega
+L 0xAF20 balon_fuera Y quien saca
+L 0xAF71 escribe_un_texto Color, letras y cero; en DE de la VRAM
+L 0xAF93 escribe_una_letra Puntos y color
+L 0xAFD3 orden_transporte Sube o baja las notas de esta voz
+L 0xAFDD transporte_de_la_voz HL, donde se guarda
+L 0xAFE8 multiplica HL = A por DE
+L 0xAFFD divide BC entre DE
+L 0xB017 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0xB024 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0xB1C5 sonido_del_bote -
+L 0xB1FD nadie_tiene_el_balon -
+L 0xB20B mandas_al_mas_cercano Los dos equipos
+L 0xB21A lo_mismo_del_otro -
+L 0xB223 mandas_al_mas_cercano_al_balon -
+L 0xB277 cambia_de_jugador El mando pasa de uno a otro
+L 0xB2A9 a_quien_mandas IX
+L 0xB2C5 distancia_entre_dos D y E
+L 0xB2EE mandas_al_que_lleva_el_balon -
+L 0xB31D mandas_al_mas_cercano_al_rival -
+L 0xB404 dos_cifras Una por medio byte
+L 0xB41C salta_al_que_no_es -
+L 0xB42E para_el_juego -
+L 0xB434 lleva_la_camara Hasta donde se va a sacar
+L 0xB4AE saca_por_abajo_el_equipo_1 -
+L 0xB4DF saca_por_arriba_el_equipo_1 -
+L 0xB510 saca_por_abajo_el_equipo_2 -
+L 0xB545 saca_por_arriba_el_equipo_2 -
+L 0xB572 saca_de_banda_el_equipo_1 -
+L 0xB5A3 saca_de_banda_el_equipo_2 -
+L 0xB5D5 atiende_un_suceso Fuera, falta, canasta o fin de posesion
+L 0xB5FF camara_a_la_derecha -
+L 0xB60A empieza_a_mover_la_camara -
+L 0xB610 camara_a_la_izquierda -
+L 0xB65C pinta_un_trozo_del_marco Puntos y numeros de color
+L 0xB6C2 columna_siguiente DE, en la VRAM
+L 0xB6D0 escribe_dos_cifras_grandes Las de A, en el marcador
+L 0xB747 escribe_el_marcador Tres cifras
+L 0xB773 lee_el_joystick_1 -
+L 0xB7A8 lee_el_joystick_2 -
+L 0xB7BD mira_si_choca Con cualquiera de los otros nueve
+L 0xB823 prepara_a_los_diez Puesto, punteria, equipo y rutina
+L 0xB8A3 los_coloca_en_la_ventana -
+L 0xB91D su_casilla_en_el_campo -
+L 0xB953 posesion_segun_quien_ataca Treinta segundos al cambiar
+L 0xB9AC pinta_las_faltas Una figura por cada personal
+L 0xBA09 sitio_en_el_bufer_con_la_camara -
+L 0xBA3F pinta_con_mascara B bytes de ancho y C lineas
+L 0xBA6D mueve_a_los_diez Segun su rumbo
+L 0xBAD1 a_la_derecha Ocho puntos
+L 0xBAF9 a_la_izquierda Ocho puntos
+L 0xBB1F arriba Ocho puntos
+L 0xBB3F abajo Ocho puntos
+L 0xBB61 quita_el_balon_suelto Si lo lleva alguien
+L 0xBB84 parpadeo_de_la_flecha -
+L 0xBB97 pinta_la_flecha Encima del que lleva el balon y de los que mandas
+L 0xBBF3 no_se_salen_del_campo -
+L 0xBC2D guarda_el_ultimo_rumbo -
+L 0xBC51 empieza_el_partido Pila y al arranque
+L 0xBDBD calla_las_tres_voces -
+L 0xBDF5 pantalla_de_un_color -
+L 0xBE32 mira_la_posesion Si se acaba, cambia el balon
+L 0xBE66 si_se_sale_vuelve El que mandas, hacia la ventana
+L 0xBEC2 pinta_el_balon -
+L 0xBF07 pinta_a_los_jugadores -
+L 0xBF36 pinta_uno Derecho, del reves o cabeza abajo
+L 0xBF62 piensan_los_del_equipo_1 Cada uno, su rutina
+L 0xBF97 piensan_los_del_equipo_2 Cada uno, su rutina
+L 0xBFD1 mandado_por_el_equipo_1 Teclas o joystick
+L 0xBFE8 sigue_su_animacion -
+L 0xC00C mandado_por_el_equipo_2 Teclas o joystick
+L 0xC047 siguiente_dibujo De su lista
+L 0xC060 rutina_del_mando Teclado, nada, joystick 1 o joystick 2
+L 0xC073 arranque Pantalla, mandos y octavos de final
+L 0xC0A2 partido_nuevo Marcadores a cero
+L 0xC0AE empieza_un_tiempo Todo a cero
+L 0xC1D5 vuelta_del_partido Un cuadro
+L 0xC2A0 corre_el_reloj Del partido
+L 0xC2DA corre_la_posesion_del_equipo_1 Treinta segundos
+L 0xC301 corre_la_posesion_del_equipo_2 Treinta segundos
+L 0xC328 mueve_la_camara Y a los diez con ella
+L 0xC344 camara_un_paso_a_la_derecha -
+L 0xC395 camara_un_paso_a_la_izquierda -
+L 0xC3EC camara_un_paso_arriba -
+L 0xC443 camara_un_paso_abajo -
+L 0xC494 escribe_el_reloj Minutos y segundos, en el bufer
+L 0xC4AF escribe_cifras_en_el_bufer -
+L 0xC4CF dibujo_de_la_cifra -
+L 0xC4DE una_cifra_en_el_bufer -
+L 0xC501 pinta_el_aro_de_abajo -
+L 0xC5A6 pinta_el_aro_de_arriba -
+L 0xC647 pinta_la_red_de_abajo -
+L 0xC6E2 pinta_la_red_de_arriba -
+L 0xC781 sitio_de_cada_uno_en_el_bufer -
+L 0xC7A6 relojes_de_las_dos_posesiones -
+L 0xC83A mira_campo_atras Si vuelve a su campo despues de pasar
+L 0xC8C4 mira_si_sale_del_campo El que lleva el balon
+L 0xC916 coloca_a_los_demas Alrededor del que saca
+L 0xC998 sitio_del_saque_de_banda -
+L 0xC9BA cuanto_lleva_pulsado El boton
+L 0xC9D9 tiempo_muerto_del_equipo_2 Con la S; dos por parte
+L 0xCA09 elige_defensa_y_ataque Con las teclas del 1 al 4
+L 0xCA27 tiempo_muerto_del_equipo_1 Con la J; dos por parte
+L 0xCA5D elige_el_equipo_1 -
+L 0xCA73 borra_la_ventana -
+L 0xCAA0 resalta_la_opcion -
+L 0xCAE2 apunta_la_opcion -
+L 0xCB08 defensa_en_zona -
+L 0xCB11 defensa_al_hombre -
+L 0xCB1A ataque_estatico -
+L 0xCB23 ataque_presionante -
+L 0xCB34 lee_la_opcion Del 1 al 4
+L 0xCB80 lo_que_sigue_a_la_lista -
+L 0xCB8E olvida_los_rumbos -
+L 0xCB9B cuanto_llevan_parados -
+L 0xCBC8 distancias_del_equipo_1 De cada uno a su rival mas cercano
+L 0xCBF3 distancias_del_equipo_2 De cada uno a su rival mas cercano
+L 0xCC06 companiero_mas_libre IY
+L 0xCC62 atacante_va_a_su_sitio -
+L 0xCCA8 atacante_hace_su_jugada Una de ocho, al azar
+L 0xCD64 atacante_al_llegar Otra jugada
+L 0xCDBD atacante_con_el_balon Tira si esta cerca y le toca; si lo cubren, pasa
+L 0xCE70 atacante_suelta_el_boton -
+L 0xCE89 atacante_se_acerca -
+L 0xCEAE lejos_de_su_sitio_de_ataque -
+L 0xCF3A anda_de_lado -
+L 0xCF4D anda_del_otro_lado -
+L 0xCF60 anda_hacia_arriba -
+L 0xCF73 anda_hacia_abajo -
+C 0x4206 aqui iba un push af: con este RET no se toca un sonido en todo el partido
+C 0x42f0 el tono sube
+C 0x901f se busca al que ha tirado, el que lleva puesto el bit 3
+C 0x9276 dos bytes por entrada
+C 0x952d dos casillas por par de bits
+C 0x952e por cuatro
+C 0x9533 dos bits por casilla
+C 0x95bb pasado su cupo, el balon va a salir rebotado, tire desde donde tire
+C 0x9a4f no era la del chip de video
+C 0x9bfe hasta que BC llega a cero
+C 0x9c17 hasta que BC llega a cero
+C 0x9c3f hasta que BC llega a cero
+C 0x9c63 hasta que BC llega a cero
+C 0x9e36 dos bytes por sitio: fila y columna
+C 0xa1f6 dos bytes por rumbo
+C 0xa350 ya esta en la voz que toca
+C 0xad86 dos bytes por rumbo
+C 0xada5 dos bytes por animacion
+C 0xb018 dos bytes por palabra
+C 0xb669 la altura, por dos
+C 0xb66a por cuatro
+C 0xb66b ocho rayas por linea de texto
+C 0xb6eb la cifra, por dos
+C 0xb6ec por cuatro
+C 0xb6ed ocho bytes por cifra
+C 0xbf44 dos bytes por manera de pintarlo
+C 0xbff5 dos bytes por rumbo
+C 0xc060 dos bytes por mando
+C 0xccdb dos bytes por jugada
+C 0xcda1 dos bytes por jugada
+C 0x8efc de la final se vuelve a octavos: no hay nada para el campeon
+C 0x4206 aqui iba un push af: con este RET no se toca un sonido en todo el partido
+C 0x42f0 el tono sube
+C 0x901f se busca al que ha tirado, el que lleva puesto el bit 3
+C 0x9276 dos bytes por entrada
+C 0x952d dos casillas por par de bits
+C 0x952e por cuatro
+C 0x9533 dos bits por casilla
+C 0x95bb pasado su cupo, el balon va a salir rebotado, tire desde donde tire
+C 0x9a4f no era la del chip de video
+C 0x9bfe hasta que BC llega a cero
+C 0x9c17 hasta que BC llega a cero
+C 0x9c3f hasta que BC llega a cero
+C 0x9c63 hasta que BC llega a cero
+C 0x9e36 dos bytes por sitio: fila y columna
+C 0xa1f6 dos bytes por rumbo
+C 0xa350 ya esta en la voz que toca
+C 0xad86 dos bytes por rumbo
+C 0xada5 dos bytes por animacion
+C 0xb018 dos bytes por palabra
+C 0xb669 la altura, por dos
+C 0xb66a por cuatro
+C 0xb66b ocho rayas por linea de texto
+C 0xb6eb la cifra, por dos
+C 0xb6ec por cuatro
+C 0xb6ed ocho bytes por cifra
+C 0xbf44 dos bytes por manera de pintarlo
+C 0xbff5 dos bytes por rumbo
+C 0xc060 dos bytes por mando
+C 0xccdb dos bytes por jugada
+C 0xcda1 dos bytes por jugada
+C 0x8efc de la final se vuelve a octavos: no hay nada para el campeon
+D 0x4000 0x4100 bytes_del_reves El mismo byte leido de derecha a izquierda
+D 0x4100 0x4180 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x4180 0x4182 por_donde_se_entra 0xBC51: aqui salta el menu
+D 0x4182 0x41A3 resto_4182 Un trozo del arranque del Spectrum que nadie ejecuta
+D 0x41A3 0x41A4 si_juegan_dos -
+D 0x41A4 0x41A6 con_que_juega_cada_uno 0, teclado; 2, joystick
+D 0x41A6 0x41BA teclas_elegidas Fila y bit de las cinco de cada uno
+D 0x41BA 0x41E7 resto_41BA Un trozo de programa que nadie ejecuta
+D 0x43B4 0x5F44 casillas Cuarenta y nueve, de 32 por 32 puntos y 4 por 4 colores
+D 0x5F44 0x6034 cancha Quince filas de dieciseis casillas; con el bit 7, cabeza abajo
+D 0x6034 0x618C letras Del 0 a la Z, ocho bytes cada una
+D 0x618C 0x62CC cifras_del_reloj Diez, de 8 por 16 puntos, con su mascara
+D 0x62CC 0x631C cifras_del_marcador Diez, de 8 por 8
+D 0x631C 0x641C red Dos dibujos, con su mascara
+D 0x641C 0x650C campo_pequenio 40 por 6 bytes: las lineas de la cancha, en miniatura
+D 0x650C 0x6514 esquina_de_la_ventana Ocho bytes
+D 0x6514 0x6578 listas_de_dibujos De cada postura; 0xFF, y por donde sigue
+D 0x6578 0x6778 balon Ocho, de 16 por 16 puntos, con su mascara
+D 0x6778 0x67C8 balon_en_la_mano Cinco, de 8 por 8, con su mascara
+D 0x67C8 0x67F8 flecha 24 por 8, con su mascara: sobre el que lleva el balon
+D 0x67F8 0x6BB8 zonas_de_tiro Dos bits por casilla de ocho puntos: 0 y 1, dos puntos; 2 y 3, tres
+D 0x6BB8 0x7938 jugadores_del_equipo_1 Veinticuatro, de 24 por 24 puntos, con su mascara
+D 0x7938 0x86B8 jugadores_del_equipo_2 Los mismos, con otra camiseta
+D 0x86B8 0x86E0 jugadas Donde estan las de cada puesto, para cada mitad y equipo
+D 0x86E0 0x897C pasos_de_las_jugadas Listas de sitios; cada puesto tiene ocho
+D 0x8AA4 0x8AB8 quien_cubre_a_quien Dos listas de cinco parejas
+D 0x8B61 0x8BB7 textos_del_tiempo_muerto_2 Titulo y cuatro opciones
+D 0x8BDB 0x8BE3 valores_del_vdp Del 7 al 0
+D 0x8C67 0x8E77 figura_de_las_faltas Un jugador de 24 por 48 puntos, en dos posturas
+D 0x8F0B 0x8F1E adios_mundo_cruel ADIOS MUNDO CRUEL: no se ensenia nunca
+D 0x8F1E 0x8F39 texto_otra_vez DESEA JUGAR OTRA VEZ
+D 0x8F93 0x900B textos_de_las_estadisticas De los dos equipos
+D 0x90BD 0x90BF lista_de_un_paso -
+D 0x90E7 0x910B listas_para_rodear Cuatro, segun por donde este el otro
+D 0x9152 0x915C quien_acaba_de_rodear Cinco por equipo
+D 0x9410 0x9419 lista_del_rebote Alturas del balon
+D 0x9425 0x944B vuelo_del_balon Lo que falta, y la rutina de cada rumbo
+D 0x9467 0x946D pase_a_la_derecha Un trozo de la tabla de rumbos
+D 0x9473 0x9479 pase_en_diagonal Un trozo de la tabla de rumbos
+D 0x9485 0x948B pase_en_diagonal_2 Un trozo de la tabla de rumbos
+D 0x94EB 0x9517 listas_del_pase Alturas, y donde esta cada aro
+D 0x954D 0x9555 mascaras_de_dos_bits Mascara y cuantos hay que correr
+D 0x956F 0x9570 si_esta_en_el_aro -
+D 0x96C3 0x96C5 sucesos_de_canasta -
+D 0x9700 0x970D lista_del_salto Alturas del balon al empezar
+D 0x9838 0x9850 listas_del_tapon Dos, segun la mitad
+D 0x99F5 0x9A07 resto_99F5 Un trozo de programa que nadie ejecuta
+D 0x9C93 0x9CA7 teclas_de_los_dos Fila y bit de las cinco de cada uno
+D 0x9D58 0x9D76 resto_9D58 Una tabla que nadie lee
+D 0x9E07 0x9E0C rival_encontrado Ficha y distancia
+D 0x9EF2 0x9EFC lo_que_se_alejan Por puesto: filas y columnas
+D 0x9F8B 0x9F95 rutinas_de_defensa Una por puesto
+D 0xA0C6 0xA0DB machaque Donde cae, y las listas de dibujos
+D 0xA1A5 0xA1AC posturas_con_falta Las que son personal al tocarse
+D 0xA291 0xA2C4 rumbos_que_roban Una lista por rumbo, y el suceso
+D 0xA3B0 0xA3F8 rondas Donde va cada texto, y los cuatro
+D 0xA43B 0xA459 puestos BA, A1, A2, P1 y P2
+D 0xA47C 0xA4FE carteles Siete, con su sitio
+D 0xA51F 0xA521 cartel_que_se_ve Cual y cuanto le queda
+D 0xA555 0xA55E bits_de_una_linea -
+D 0xA596 0xA5AA sitios_del_saque Por puesto
+D 0xA5D7 0xA5FF sitios_del_tiro_libre Por puesto
+D 0xA8DD 0xA8FF vuelta_del_tiro_libre Donde se guarda la rutina de cada uno
+D 0xA979 0xA9AF trozos_del_campo_pequenio Cuantas lineas y desde cual, segun la camara
+D 0xAAF8 0xAAF9 si_ya_estan_quietos -
+D 0xAB11 0xAB17 resto_AB11 Un trozo de programa que nadie ejecuta
+D 0xAC75 0xAC82 lista_de_la_red -
+D 0xACB2 0xACBF lista_del_bote -
+D 0xADBB 0xAEBF animaciones_y_sitios Que lista toca en cada rumbo, los sitios en defensa y las rutinas de ataque
+D 0xAFC3 0xAFD3 alturas_del_tiro Segun lo que falta
+D 0xB039 0xB0F9 periodos El periodo del PSG para cada nota, 96
+D 0xB0F9 0xB117 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0xB117 0xB1BC estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0xB1BC 0xB1C5 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0xB1F7 0xB1FD dibujos_con_bote Los que hacen sonar el balon
+D 0xB3A7 0xB3AB el_mas_cercano -
+D 0xB49C 0xB4AE rutinas_del_saque Ocho, y quien saca
+D 0xB5D4 0xB5D5 si_esta_parado -
+D 0xB5EF 0xB5FF rutinas_de_los_sucesos Ocho
+D 0xB658 0xB65C a_donde_va_la_camara Uno por canasta
+D 0xB720 0xB747 resto_B720 Un trozo de programa que nadie ejecuta
+D 0xB822 0xB823 si_ha_chocado -
+D 0xB8CB 0xB8DF sitios_al_empezar Diez parejas
+D 0xB8DF 0xB91D los_diez Punteria, puesto, equipo y rutina de cada uno
+D 0xB9FF 0xBA09 sitios_de_las_faltas Cinco parejas
+D 0xBBF1 0xBBF3 parpadeo -
+D 0xBC47 0xBC51 ultimo_rumbo De los diez
+D 0xBC58 0xBD48 instrumentos Dieciseis, de quince bytes
+D 0xBD48 0xBD60 ruidos Cuatro, de seis bytes
+D 0xBD60 0xBD8A frases_de_la_musica Ninguna se usa: todas apuntan al mismo sitio
+D 0xBD8A 0xBDA3 sonido_sin_pedir Una partitura que nadie toca
+D 0xBDA3 0xBDAF sonido_del_bote_del_balon Partitura
+D 0xBDAF 0xBDBD sonido_de_la_red Partitura
+D 0xBDD5 0xBDF5 textos_de_los_tiempos PRIMER y SEGUNDO
+D 0xBE1F 0xBE32 ficha_del_balon Donde esta, su altura, su rutina y su rumbo
+D 0xBF5A 0xBF62 como_se_pinta Derecho, del reves, cabeza abajo o nada
+D 0xBFCC 0xBFD0 resto_BFCC Un trozo de programa que nadie ejecuta
+D 0xC025 0xC047 animacion_del_rumbo Segun hacia donde se mueve
+D 0xC06B 0xC073 mandos Teclado, nada, joystick 1 y joystick 2
+D 0xC7F0 0xC83A variables_del_partido Camara, relojes, marcadores y sucesos
+D 0xC8A3 0xC8C4 campo_atras Si han pasado ya; y un trozo de programa que nadie ejecuta
+D 0xC978 0xC998 alrededor_del_que_saca -
+D 0xC9AE 0xC9BA saque_de_banda -
+D 0xC9D7 0xC9D9 lo_que_llevan_pulsado -
+D 0xCA9D 0xCAA0 tiempos_muertos Los que ha pedido cada uno
+D 0xCAD6 0xCAE2 sitio_de_cada_opcion -
+D 0xCAFF 0xCB08 opcion_elegida Y las cuatro rutinas
+D 0xCB2C 0xCB34 tacticas Defensa en zona, al hombre, y ataque, de cada uno
+D 0xCB77 0xCB80 teclas_del_1_al_4 Fila y bit
+D 0xCBBE 0xCBC8 cuadros_parados De los diez
+D 0xCBE9 0xCBF3 distancia_al_rival_del_equipo_1 Cinco parejas
+D 0xCBFC 0xCC06 distancia_al_rival_del_equipo_2 Cinco parejas
+D 0xCD60 0xCD64 suelto_CD60 Sin uso
+D 0xCE66 0xCE70 desde_donde_tira Por puesto: distancia y columnas
+D 0xCEEA 0xCF3A sitios_en_ataque Por puesto, para cada mitad y equipo
+D 0xCF86 0xD184 los_diez_jugadores Cinco y cinco, de 51 bytes
+D 0xD184 0xDE74 marco_de_la_pantalla Los tres trozos del marcador: puntos y colores

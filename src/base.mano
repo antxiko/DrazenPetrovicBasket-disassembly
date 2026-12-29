@@ -1,0 +1,169 @@
+# Drazen Petrovic Basket, base: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x1778 salta_a_hl -
+L 0x1779 pantalla_de_un_color Borra los puntos y pone el color A, los tres tercios
+L 0x17A5 dos_tercios_de_un_color Lo mismo sin tocar el tercio de abajo
+L 0x17CF engancha_la_interrupcion HL, la rutina que ira en 0x38
+L 0x17DA lee_la_palabra HL = lo que hay en HL
+L 0x17DF lee_cinco_teclas Las de la tabla IY, a los bits de A
+L 0x180F dibujo_de_la_letra HL, sus ocho bytes
+L 0x181E interrupcion_del_menu Puntero, recuadros, letrero y musica
+L 0x18CA linea_y_columna_a_vram De B y C a HL
+L 0x18E5 mira_los_recuadros En cual esta el puntero, y lo resalta
+L 0x18F8 mira_un_recuadro -
+L 0x1929 mismo_renglon Sin acarreo si el puntero esta a esa altura
+L 0x193F mira_la_columna Y si esta dentro, lo apunta
+L 0x197A da_la_vuelta_a_los_colores Los de un recuadro
+L 0x19BC mueve_el_puntero Segun el mando, y sube sus cuatro bytes de sprite
+L 0x19F4 puntero_a_la_derecha Dos puntos
+L 0x1A00 puntero_a_la_izquierda Dos puntos
+L 0x1A0B puntero_abajo Dos puntos
+L 0x1A17 puntero_arriba Dos puntos
+L 0x1A23 palanca_kempston Un puerto del Spectrum: en el MSX no hay nada ahi
+L 0x1A26 palanca_sinclair_1 Teclas del Spectrum
+L 0x1A37 palanca_sinclair_2 Teclas del Spectrum
+L 0x1A48 escribe_topo_en_grande Las cuatro letras, con una bola en cada punto
+L 0x1A61 una_letra_en_grande Ocho por ocho bolas
+L 0x1ACB empieza Pila y al menu
+L 0x1EBD arranca_la_musica Las tres voces
+L 0x1ED2 calla_la_musica Las tres, a una partitura vacia
+L 0x1EE3 pone_a_cero_el_menu Variables, letrero y mandos
+L 0x1F06 menu_principal Lo pinta y arranca la musica
+L 0x1F1E vuelta_del_menu Hasta que se pulse encima de una opcion
+L 0x1F59 dos_jugadores Opcion 2
+L 0x1F65 cambia_nombres Opcion 3
+L 0x1F71 a_jugar Opcion 4: salta a lo que diga 0x4180
+L 0x1F83 pasa_los_mandos Al otro programa: teclas, tipos y cuantos juegan
+L 0x1FCA un_jugador Joystick 2 o redefinir
+L 0x200E redefine_las_teclas Del primero: se eligen con el puntero sobre un teclado
+L 0x205B redefine_una_tecla Fuego, abajo, arriba, izquierda y derecha
+L 0x2126 redefine_las_del_segundo Del segundo
+L 0x2142 primero_con_joystick -
+L 0x214E segundo_con_joystick -
+L 0x2172 suelta_el_boton -
+L 0x21A4 elige_mandos_de_los_dos Primero uno y luego el otro
+L 0x2267 ensenia_el_puntero Sprites de 16 por 16
+L 0x22AC escribe_los_recuadros Las opciones de la tabla IY
+L 0x22D9 escribe_los_creditos Cinco lineas
+L 0x2303 escribe_un_texto Color, letras y cero; en DE de la VRAM
+L 0x2316 escribe_una_letra Puntos y color
+L 0x2432 mueve_el_letrero Un punto a la izquierda, linea a linea
+L 0x29C6 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x29E5 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x29F3 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x2A12 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x2A21 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x2A34 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x2A4C deja_la_partitura Guarda por donde va y pone la duracion
+L 0x2A5E sigue_la_nota Un cuadro menos de esta nota
+L 0x2A73 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x2AB4 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x2B17 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x2B49 envolvente_del_ruido Mueve el periodo del ruido
+L 0x2B93 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x2BAB arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x2BC3 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x2BDF orden_volumen El byte que sigue es el volumen
+L 0x2BE8 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x2BFD orden_mezcla Tono, ruido o los dos
+L 0x2C08 orden_fin Calla la voz
+L 0x2C2D orden_tempo Saca el tempo de una division
+L 0x2C47 orden_ruido Fija el periodo del ruido
+L 0x2C5B orden_silencio Espera sin tocar
+L 0x2C5F orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x2C6E orden_ligadura Suma varias duraciones
+L 0x2C91 orden_dan_vueltas Marca que envolventes se repiten
+L 0x2CA5 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x2CEE orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x2D28 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x2D45 orden_frase Salta a una frase y guarda por donde iba
+L 0x2D61 orden_fin_de_frase Vuelve a donde estaba
+L 0x2D72 orden_transporte Sube o baja las notas de esta voz
+L 0x2D7C transporte_de_la_voz HL, donde se guarda
+L 0x2D87 multiplica HL = A por DE
+L 0x2D9C divide BC entre DE
+L 0x2DB6 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x2DC3 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x3547 calla_las_voces_sin_uso Las tres, a una partitura vacia; nadie la llama
+L 0x3560 elige_un_nombre Dieciseis equipos y la salida
+L 0x3597 escribe_el_nombre_nuevo Trece letras, encima del viejo
+L 0x37F8 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x3809 manda_los_registros Ocho; le falta el ret y sigue por la tabla
+L 0x3824 borra_los_puntos Los 16 KB
+L 0x3841 llena_los_nombres Del 0 al 255, tres veces
+L 0x385A enciende_la_pantalla El registro 1
+L 0x3865 apunta_para_escribir HL, la direccion de la VRAM
+L 0x3872 apunta_para_escribir_de DE, la direccion de la VRAM
+L 0x387F espera_una_tecla -
+L 0x3885 espera_que_suelten -
+L 0x388B hay_alguna_tecla Mira las nueve primeras filas
+C 0x1823 no era la del chip de video
+C 0x2098 la columna, por dos
+C 0x2099 por cuatro
+C 0x209a ocho puntos por columna
+C 0x2acf el tono sube
+C 0x2d31 ya esta en la voz que toca
+C 0x2db7 dos bytes por palabra
+C 0x1823 no era la del chip de video
+C 0x2098 la columna, por dos
+C 0x2099 por cuatro
+C 0x209a ocho puntos por columna
+C 0x2acf el tono sube
+C 0x2d31 ya esta en la voz que toca
+C 0x2db7 dos bytes por palabra
+D 0x1000 0x1100 bytes_del_reves El mismo byte leido de derecha a izquierda
+D 0x1100 0x1180 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x1180 0x1300 letrero_en_la_memoria Las ocho lineas que se mueven
+D 0x1300 0x1302 por_donde_se_entra 0x1ACB: aqui salta el cargador, y aqui vuelve el partido
+D 0x1302 0x14DA letras Del espacio a la Z, ocho bytes cada una
+D 0x14DA 0x1732 resto_14DA Restos de otro programa: aqui nadie los lee
+D 0x1732 0x1752 puntero 16 por 16 puntos
+D 0x1752 0x1772 resto_1752 Restos de otro programa: aqui nadie los lee
+D 0x1772 0x1778 bola_del_titulo Seis lineas
+D 0x17FB 0x1805 teclas_del_primero Fila y bit: fuego, abajo, arriba, izquierda y derecha
+D 0x1805 0x180F teclas_del_segundo Fila y bit de las cinco
+D 0x186F 0x18CA resto_186F Un trozo de programa que nadie ejecuta
+D 0x1A2D 0x1A37 teclas_sinclair_1 Las del Spectrum
+D 0x1A3E 0x1A48 teclas_sinclair_2 Las del Spectrum
+D 0x1AB2 0x1AB6 letras_topo T, O, P, O
+D 0x1AB6 0x1ABC colores_de_la_bola Seis lineas
+D 0x1ABC 0x1ACB resto_1ABC Un trozo de programa que nadie ejecuta
+D 0x1AD2 0x1B34 variables_del_menu -
+D 0x1B34 0x1B36 suelto_1B34 Sin uso
+D 0x1B36 0x1B40 textos_de_las_cinco Donde esta cada uno
+D 0x1B40 0x1B77 nombres_de_las_cinco FUEGO, ABAJO, ARRIBA, IZQUIERDA y DERECHA
+D 0x1B77 0x1BAD titulos_de_redefinir De cada jugador
+D 0x1BAD 0x1BFD tecla_de_cada_recuadro Bit y fila de las cuarenta
+D 0x1BFD 0x1CEF recuadros_del_teclado Linea, columna, ancho, estado y su letra, cuarenta veces
+D 0x1CEF 0x1D69 letras_del_teclado Cuarenta, con su color
+D 0x1D69 0x1DE4 creditos Cinco lineas
+D 0x1DE4 0x1DFE recuadros_del_menu Cuatro: linea, columna, ancho, estado y texto
+D 0x1DFE 0x1E36 opciones_del_menu -
+D 0x1E36 0x1EBD recuadros_de_los_mandos Tres menus de dos opciones, con sus textos
+D 0x2008 0x200E resto_2008 Un trozo de programa que nadie ejecuta
+D 0x215A 0x2172 resto_215A Un trozo de programa que nadie ejecuta
+D 0x2178 0x21A4 titulos_de_elegir De cada jugador
+D 0x22A8 0x22AC ficha_del_puntero Los cuatro bytes de su sprite
+D 0x2341 0x2432 relleno_2341 Todo a 8
+D 0x252D 0x2563 variables_del_letrero -
+D 0x2563 0x2909 letrero Lo que pasa por abajo del menu; acaba en 0xFF
+D 0x2909 0x2925 resto_2909 Sin uso
+D 0x2925 0x298E instrumentos Siete, de quince bytes
+D 0x298E 0x29A6 ruidos Cuatro, de seis bytes
+D 0x29A6 0x29C6 suelto_29A6 Sin uso
+D 0x2DD8 0x2E98 periodos El periodo del PSG para cada nota, 96
+D 0x2E98 0x2EB6 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x2EB6 0x2F5B estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x2F5B 0x2F64 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x2F64 0x2F8E frases_de_la_musica Donde empieza cada una de las once; las otras diez no se usan
+D 0x2F8E 0x3320 notas_de_las_frases Las frases
+D 0x3320 0x3379 musica_voz_1 La partitura, primera voz
+D 0x3379 0x33FC musica_voz_2 La partitura, segunda voz
+D 0x33FC 0x3416 musica_voz_3 La partitura, tercera voz
+D 0x3416 0x3547 sonidos_que_no_se_piden Quince efectos: aqui nadie los toca
+D 0x360A 0x362C nombres_de_equipo Donde esta cada uno de los dieciseis, y la salida
+D 0x362C 0x3637 nombre_en_curso El que se esta escribiendo
+D 0x3637 0x36A6 teclas_para_escribir Fila, bit y letra, treinta y siete
+D 0x36A6 0x370E recuadros_de_los_equipos Dieciseis y la salida: linea, columna, ancho, estado y texto
+D 0x370E 0x37F8 textos_de_los_equipos Dieciseis, y la salida
+D 0x381C 0x3824 valores_del_vdp Del 7 al 0
+D 0x389C 0x3974 resto_389C Un trozo de programa del Spectrum que nadie ejecuta

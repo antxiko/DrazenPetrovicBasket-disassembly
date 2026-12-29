@@ -1,0 +1,31 @@
+C 0x4206 aqui iba un push af: con este RET no se toca un sonido en todo el partido
+C 0x42f0 el tono sube
+C 0x901f se busca al que ha tirado, el que lleva puesto el bit 3
+C 0x9276 dos bytes por entrada
+C 0x952d dos casillas por par de bits
+C 0x952e por cuatro
+C 0x9533 dos bits por casilla
+C 0x95bb pasado su cupo, el balon va a salir rebotado, tire desde donde tire
+C 0x9a4f no era la del chip de video
+C 0x9bfe hasta que BC llega a cero
+C 0x9c17 hasta que BC llega a cero
+C 0x9c3f hasta que BC llega a cero
+C 0x9c63 hasta que BC llega a cero
+C 0x9e36 dos bytes por sitio: fila y columna
+C 0xa1f6 dos bytes por rumbo
+C 0xa350 ya esta en la voz que toca
+C 0xad86 dos bytes por rumbo
+C 0xada5 dos bytes por animacion
+C 0xb018 dos bytes por palabra
+C 0xb669 la altura, por dos
+C 0xb66a por cuatro
+C 0xb66b ocho rayas por linea de texto
+C 0xb6eb la cifra, por dos
+C 0xb6ec por cuatro
+C 0xb6ed ocho bytes por cifra
+C 0xbf44 dos bytes por manera de pintarlo
+C 0xbff5 dos bytes por rumbo
+C 0xc060 dos bytes por mando
+C 0xccdb dos bytes por jugada
+C 0xcda1 dos bytes por jugada
+C 0x8efc de la final se vuelve a octavos: no hay nada para el campeon

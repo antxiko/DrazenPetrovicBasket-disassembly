@@ -1,0 +1,23 @@
+0x17DF  # lee las teclas
+0x181E  # interrupcion del menu
+0x1A23  # mando
+0x1A26  # mando
+0x1A37  # mando
+0x1ACB  # jp (hl) del cargador, con lo que hay en 0x1300
+0x2258  # tabla de sprites
+0x2BDF  # orden de la musica
+0x2BE8  # orden de la musica
+0x2BFD  # orden de la musica
+0x2C08  # orden de la musica
+0x2C2D  # orden de la musica
+0x2C47  # orden de la musica
+0x2C5B  # orden de la musica
+0x2C5F  # orden de la musica
+0x2C6E  # orden de la musica
+0x2C91  # orden de la musica
+0x2CA5  # orden de la musica
+0x2CEE  # orden de la musica
+0x2D45  # orden de la musica
+0x2D61  # orden de la musica
+0x2D72  # orden de la musica
+0x3547  # calla las tres voces, al que nadie llama (hermana de la 0xBDBD del partido)
